@@ -197,12 +197,14 @@ a:hover {
     margin-right: 5px;
   }
 
+  // Padding gives each icon a tap target of about 40px; the gap is reduced to keep the spacing.
   @include media-query($on-palm) {
-    gap: 6px 22px;
+    gap: 6px 8px;
 
-    a,
-    a:visited {
-      font-size: 1.15rem;
+    li a,
+    li a:visited {
+      padding: 10px;
+      font-size: 1.2rem;
     }
 
     i {
