@@ -174,8 +174,9 @@ a:hover {
     white-space: nowrap;
   }
 
-  a,
-  a:visited {
+  // `li a` outranks minima's `.social-media-list li a`, which draws a border around each link.
+  li a,
+  li a:visited {
     display: block;
     padding: 4px;
     border: 0;
