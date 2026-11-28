@@ -158,8 +158,10 @@ a:hover {
   padding: $spacing-unit * 0.6 0;
 }
 
-// The footer shows each icon with its label. Below $on-palm, where the header menu also collapses,
-// the labels are hidden on screen but stay available to screen readers.
+// The footer shows each icon with its label. Where minima collapses the header menu, which it
+// expands at `screen and (min-width: $on-medium)`, the footer hides the labels on screen and keeps
+// them for screen readers. The query below is the exact negation of minima's, so the two switch at
+// the same width.
 .social-media-list {
   list-style: none;
   margin: 0;
@@ -174,9 +176,10 @@ a:hover {
     white-space: nowrap;
   }
 
-  // `li a` outranks minima's `.social-media-list li a`, which draws a border around each link.
-  li a,
-  li a:visited {
+  // This has the same specificity as minima's `.social-media-list li a`, which draws a border around
+  // each link, and wins because this file is imported after minima's layout. It also outranks
+  // minima's `a:visited`, so visited links keep this color.
+  li a {
     display: block;
     padding: 4px;
     border: 0;
@@ -186,7 +189,7 @@ a:hover {
     transition: color 0.2s;
   }
 
-  @media (hover: hover) {
+  @media (any-hover: hover) {
     a:hover {
       color: $accent-color;
       text-decoration: none;
@@ -197,12 +200,21 @@ a:hover {
     margin-right: 5px;
   }
 
-  // Padding gives each icon a tap target of 44px; the gap is reduced to keep the spacing.
-  @include media-query($on-palm) {
+  // On touch screens, padding gives each labelled link a tap target at least 44px tall; the gap
+  // is reduced to keep the spacing.
+  @media (pointer: coarse) {
     gap: 6px 8px;
 
-    li a,
-    li a:visited {
+    li a {
+      padding: 12px 8px;
+    }
+  }
+
+  // Padding gives each icon a tap target of 44px.
+  @media not screen and (min-width: $on-medium) {
+    gap: 6px 8px;
+
+    li a {
       padding: 10px;
       font-size: 1.2rem;
     }
