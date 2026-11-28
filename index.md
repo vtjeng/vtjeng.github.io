@@ -6,15 +6,18 @@ permalink: /
 description: An overview of my current work, hobbies, and research.
 ---
 
-<p style="text-align: center">
-<img src="/assets/images/vincent-tjeng.jpg" width="200"/>
-</p>
+<div class="intro">
+<img src="/assets/images/vincent-tjeng.jpg" alt="Vincent Tjeng" width="160" height="160" />
+<div markdown="1">
 
 I am currently a software engineer at Google DeepMind. I work on enabling programmers to effectively
 deploy machine learning in large-scale production systems, with a focus on reducing engineering
 effort and scope for errors. (See [technical details](https://arxiv.org/abs/2304.13033)).
 
 Outside of work, my hobbies include photography, Cuban salsa, and hiking.
+
+</div>
+</div>
 
 # Research
 
