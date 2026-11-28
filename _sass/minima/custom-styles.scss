@@ -154,35 +154,82 @@ a:hover {
   }
 }
 
+.site-footer {
+  padding: $spacing-unit * 0.6 0;
+}
+
+// The footer shows each icon with its label. Where minima collapses the header menu, which it
+// expands at `screen and (min-width: $on-medium)`, the footer hides the labels on screen and keeps
+// them for screen readers. The query below is the exact negation of minima's, so the two switch at
+// the same width.
 .social-media-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 0rem;
+  gap: 6px 20px;
 
-  a,
-  a:link,
-  a:visited,
-  a:focus,
-  a:active {
-    color: #9f9f9f;
-    font-size: 1.2rem;
-    transition: color 0.2s;
-    text-decoration: none;
-    border: 0;
-    background: none;
-    box-shadow: none;
-    outline: 0;
+  li {
+    margin: 0;
+    white-space: nowrap;
   }
 
-  a:hover {
-    color: #000;
-    text-decoration: none;
+  // This has the same specificity as minima's `.social-media-list li a`, which draws a border around
+  // each link, and wins because this file is imported after minima's layout. It also outranks
+  // minima's `a:visited`, so visited links keep this color.
+  li a {
+    display: block;
+    padding: 4px;
     border: 0;
-    background: none;
-    box-shadow: none;
-    outline: 0;
+    color: #6f6f6f;
+    font-size: $small-font-size;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  @media (any-hover: hover) {
+    a:hover {
+      color: $accent-color;
+      text-decoration: none;
+    }
+  }
+
+  i {
+    margin-right: 5px;
+  }
+
+  // On touch screens, padding gives each labelled link a tap target at least 44px tall; the gap
+  // is reduced to keep the spacing.
+  @media (pointer: coarse) {
+    gap: 6px 8px;
+
+    li a {
+      padding: 12px 8px;
+    }
+  }
+
+  // Padding gives each icon a tap target of 44px.
+  @media not screen and (min-width: $on-medium) {
+    gap: 6px 8px;
+
+    li a {
+      padding: 10px;
+      font-size: 1.2rem;
+    }
+
+    i {
+      margin-right: 0;
+    }
+
+    .social-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 }
