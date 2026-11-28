@@ -1,3 +1,42 @@
+// IBM Plex Sans and Space Grotesk are under the SIL Open Font License. The files are Google Fonts'
+// Latin subsets: https://fonts.google.com/specimen/IBM+Plex+Sans and
+// https://fonts.google.com/specimen/Space+Grotesk. plex-sans.woff2 covers weights 400 to 600.
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/fonts/plex-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/plex-sans-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/space-grotesk-500.woff2") format("woff2");
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-title,
+.site-nav {
+  font-family: $heading-font-family;
+  font-weight: 500;
+}
+
 .byline {
   margin-bottom: 0;
   padding-bottom: 0;
@@ -53,7 +92,7 @@
     color: inherit;
 
     &:hover {
-      color: #23c262;
+      color: $link-hover-color;
     }
   }
 
@@ -67,8 +106,8 @@
 }
 
 a:hover {
-  color: #23c262;
-  text-decoration: none;
+  color: $link-hover-color;
+  text-decoration: underline;
 }
 
 .post-content {
