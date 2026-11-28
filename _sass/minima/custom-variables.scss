@@ -1,1 +1,13 @@
-$base-font-family: "Cairo", sans-serif;
+// Fonts are served from assets/fonts and declared in custom-styles.scss.
+$base-font-family: "IBM Plex Sans", sans-serif;
+$heading-font-family: "Space Grotesk", sans-serif;
+
+// The skin derives these colors before this file loads, so each one is set here rather than
+// derived from minima's $link-base-color. The forest green has a 6.4:1 contrast ratio on white.
+$accent-color: #2d6a4f;
+$link-base-color: $accent-color;
+$link-visited-color: $accent-color;
+$link-hover-color: darken($accent-color, 10%);
+$site-title-color: $accent-color;
+// Colors the top bar of the header and the mobile menu icon.
+$border-color-03: $accent-color;
