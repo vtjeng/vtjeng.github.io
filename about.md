@@ -37,7 +37,7 @@ Before Cruise, I interned at [Palantir](https://www.palantir.com/),
 
 ## Education
 
-I received my B.S. in Electrical Engineering and Computer Science from MIT in 2017, and my M.Eng.
+At MIT, I received my B.S. in Electrical Engineering and Computer Science in 2017, and my M.Eng.
 with a concentration in Artificial Intelligence in 2018.
 
 My two favorite computer science courses at MIT were
