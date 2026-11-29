@@ -34,12 +34,10 @@ Outside of work, my hobbies include photography, Cuban salsa, and hiking.
 | [[MIT News]](https://news.mit.edu/2019/how-tell-whether-machine-learning-systems-are-robust-enough-real-worl-0510)
 {: .byline-links}
 
-This paper presents a complete verifier for piecewise-linear networks, with verification of the
-target property expressed as solving a mixed-integer program. We apply our verifier to the task of
-evaluating the robustness of neural networks to adversarial examples. As compared to previous
-approaches, we certify robustness for more samples _and_ find more adversarial examples than before.
-The improved scalability of our approach is based on novel, tight formulations for non-linearities
-in the mixed-integer program, which speed up optimization by several orders of magnitude.
+A verifier that certifies neural networks against adversarial examples by solving a mixed-integer
+program. Tight formulations of the non-linearities, and a presolve step that turns every ReLU it can
+prove always active or always inactive into a linear function, make it two to three orders of
+magnitude faster than the previous state of the art.
 
 ## Training for Faster Adversarial Robustness Verification via Inducing ReLU Stability
 
@@ -52,9 +50,9 @@ in the mixed-integer program, which speed up optimization by several orders of m
 [[Code]](https://github.com/MadryLab/relu_stable)
 {: .byline-links}
 
-This paper designs neural networks that are both robust and easily verifiable. We identify two key
-properties of neural networks (weight sparsity and ReLU stability) that make them more amenable to
-verification, and demonstrate regularization methods used during training to promote these
-properties without significantly reducing network accuracy. These techniques can be used in
-conjunction with any standard training procedure, and allow us to train provably robust networks for
-CIFAR-10.
+Training for weight sparsity and ReLU stability makes networks much faster to verify without
+significantly reducing accuracy.
+
+# Project Highlights
+
+{% include project-highlights.html %}
