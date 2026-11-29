@@ -1,0 +1,23 @@
+<!-- Lists each project in _data/projects.yml that has a `highlight`, in the order of /projects/. -->
+<p><a href="/projects/">See all projects →</a></p>
+<ul class="highlights">
+  {%- for section in site.data.projects %} {%- for project in section[1] %} {%- if project.highlight
+  %}
+  <li>
+    <!-- The title link carries keyboard and screen-reader navigation; the image repeats it for pointers. -->
+    <a class="project-thumb" href="{{ project.url }}" tabindex="-1" aria-hidden="true">
+      <img
+        src="{{ project.image | relative_url }}"
+        alt="{{ project.image_alt | escape }}"
+        width="1200"
+        height="800"
+        loading="lazy"
+      />
+    </a>
+    <div>
+      <h2><a href="{{ project.url }}">{{ project.name }}</a></h2>
+      <p>{{ project.highlight | escape }}</p>
+    </div>
+  </li>
+  {%- endif %} {%- endfor %} {%- endfor %}
+</ul>

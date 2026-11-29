@@ -4,6 +4,9 @@
 # The AP Poll, Tennis Rankings and Chess Ratings trackers draw their own thumbnails to dist/thumbnail.png
 # (see the link card row of each repository's README). Convert one with Pillow:
 #   python3 -c 'from PIL import Image; Image.open("thumbnail.png").save("NAME.webp", quality=85, method=6)'
+#
+# The homepage lists, in the same order, each project that has a `highlight`: a one-line summary
+# shown under its thumbnail. Its grid has three columns, so give exactly three projects a highlight.
 
 research:
   - name: MIPVerify.jl
@@ -28,6 +31,7 @@ tools:
     url: https://github.com/vtjeng/session-atlas
     image: /assets/images/projects/session-atlas.webp
     image_alt: Session Atlas's daily activity bar chart, illustrated with synthetic data.
+    highlight: A local timeline of my Claude Code and Codex sessions.
     description: >-
       I built Session Atlas to understand how I use my AI coding tools. It brings my Claude Code and
       Codex sessions into one timeline, puts my inputs center stage, and lets me revisit agent
@@ -48,6 +52,7 @@ fun:
     url: https://sunset.vtjeng.com/
     image: /assets/images/projects/sf-sunset-watch.webp
     image_alt: Alcatraz under a pink sky at sunset, with the moon rising over the East Bay hills.
+    highlight: Live sky cameras and an AI forecast of tonight's sunset.
     description: >-
       I love photographing San Francisco's sunsets, but nothing is worse than clearing an evening
       only to watch the sun vanish behind a layer of low cloud. After one such evening at Grandview
@@ -72,6 +77,7 @@ fun:
     url: https://title-paths.vtjeng.com/
     image: /assets/images/projects/title-paths.webp
     image_alt: Tennessee's branching paths to the SEC championship game.
+    highlight: Every path to the conference championship games in Rivalry Week 2026.
     description: >-
       Rivalry Week is one of my favorite weeks in college football, especially when conference
       championship spots are still up for grabs (e.g., six teams in 2026 for the Big Ten) or arcane
