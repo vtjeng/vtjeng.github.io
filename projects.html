@@ -8,11 +8,11 @@ image: /assets/images/projects/social-card.jpg
 ---
 
 <!-- Entries live in _data/projects.yml. -->
-{%- assign sections = "research,tools,fun" | split: "," %} {%- for section in sections %}
+{%- for section in site.data.projects %} {%- assign key = section[0] %}
 <h2 class="{% unless forloop.first %}project-section-break{% endunless %}">
-  {%- if section == "research" %}Research software{%- else %}{{ section | capitalize }}{%- endif %}
+  {%- if key == "research" %}Research software{%- else %}{{ key | capitalize }}{%- endif %}
 </h2>
-{%- assign projects = site.data.projects[section] %}
+{%- assign projects = section[1] %}
 <ul class="project-grid">
   {%- for project in projects %}
   <!-- A single project spans the section and places its description beside the thumbnail. -->

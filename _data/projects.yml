@@ -6,7 +6,7 @@
 #   python3 -c 'from PIL import Image; Image.open("thumbnail.png").save("NAME.webp", quality=85, method=6)'
 #
 # The homepage lists, in the same order, each project that has a `highlight`: a one-line summary
-# shown under its thumbnail.
+# shown under its thumbnail. Its grid has three columns, so give exactly three projects a highlight.
 
 research:
   - name: MIPVerify.jl

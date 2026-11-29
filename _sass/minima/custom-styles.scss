@@ -63,8 +63,10 @@ h6,
   gap: $spacing-unit;
 }
 
+// `border-box` keeps the 1px border inside the grid track, which `width: 100%` fills exactly.
 .project-thumb img {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   height: auto;
   border: 1px solid #e8e8e8;
