@@ -18,9 +18,9 @@ Ads, and Google Photos.
 My work spans three broad areas:
 
 - _Improving our optimizer_: I work on optimizer changes and validate them on benchmarks designed to
-  reflect how teams actually run their models, so gains carry over to real use. The changes that
-  have made the biggest difference include multimetric optimization, better use of rollout errors to
-  guide prompt updates, and pipelining variable-length agent rollouts.
+  reflect how teams actually run their models, ensuring that improvements carry over to real use.
+  The changes that have made the biggest difference include multimetric optimization, better use of
+  rollout errors to guide prompt updates, and pipelining variable-length agent rollouts.
 - _Building a self-serve platform_: I built fault-tolerant infrastructure that persists runs across
   restarts, a frontend for tracking progress and extracting winning prompts, and analytics libraries
   that help engineers (and their coding agents) find ways to improve their runs.
