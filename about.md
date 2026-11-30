@@ -25,9 +25,10 @@ My work spans three broad areas:
   restarts, a frontend for tracking progress and extracting winning prompts, and analytics libraries
   that help engineers (and their coding agents) find ways to improve their runs.
 - _Getting teams to launch_: I work directly with key teams from onboarding through launch. I guide
-  which components of the agent to optimize and what metrics to target; in many cases, I also help
-  to identify performance bottlenecks in the optimization loop. The obstacles we run into then
-  inform what we build next.
+  which components of the agent to optimize and what metrics to target. Often, a team's biggest
+  obstacle is that they can't evaluate prompts quickly enough to try enough of them; in these cases,
+  I identify and fix the bottleneck in their optimization loop. The problems we run into then inform
+  what we build next.
 
 Before this, I worked on enabling programmers to deploy machine learning in large-scale production
 systems ([technical details](https://arxiv.org/abs/2304.13033)).
