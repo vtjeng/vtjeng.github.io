@@ -26,8 +26,8 @@ My work spans three broad areas:
   that help engineers (and their coding agents) find ways to improve their runs.
 - _Getting teams to launch_: I work directly with key teams from onboarding through launch. I guide
   which parts of an agent to optimize, what metrics to target, and how to speed up iteration, for
-  example by finding performance bottlenecks in their setup. The failure modes and gaps we run into
-  also shape what I build next in our core library.
+  example by finding performance bottlenecks in their setup. The gaps we run into also shape how we
+  improve our platform.
 
 Before this, I worked on enabling programmers to deploy machine learning in large-scale production
 systems ([technical details](https://arxiv.org/abs/2304.13033)).
