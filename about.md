@@ -7,7 +7,31 @@ description: Details about my work, and some of my favourite classes at school.
 
 ## Work
 
-I'm currently at Google DeepMind.
+### Google DeepMind
+
+I work on an automated prompt optimization platform used by teams across Google. Under the hood, it
+runs a sample-efficient evolutionary algorithm (which in practice still beats either manual prompt
+tuning or ad-hoc iteration with a coding agent). Hundreds of users have launched tens of thousands
+of optimization runs on our platform, directly leading to major launches across Search, YouTube,
+Ads, and Google Photos.
+
+My work spans three broad areas:
+
+- _Improving our optimizer_: I work on optimizer changes and validate them on benchmarks designed to
+  reflect how teams actually run their models, ensuring that improvements carry over to real use.
+  The changes that have made the biggest difference include multimetric optimization, better use of
+  rollout errors to guide prompt updates, and pipelining variable-length agent rollouts.
+- _Building a self-serve platform_: I built fault-tolerant infrastructure that persists runs across
+  restarts, a frontend for tracking progress and extracting winning prompts, and analytics libraries
+  that help engineers (and their coding agents) find ways to improve their runs.
+- _Getting teams to launch_: I work directly with key teams from onboarding through launch. I guide
+  which components of the agent to optimize and what metrics to target. Often, a team's biggest
+  problem is that they can't evaluate prompts quickly enough to try enough of them; in these cases,
+  I identify and fix the bottleneck in their optimization loop. Most importantly, the obstacles we
+  run into in these collaborations inform what my team builds next.
+
+Before this, I worked on enabling programmers to deploy machine learning in large-scale production
+systems ([technical details](https://arxiv.org/abs/2304.13033)).
 
 ### Cruise
 

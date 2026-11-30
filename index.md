@@ -10,9 +10,15 @@ description: An overview of my current work, hobbies, and research.
 <img src="/assets/images/vincent-tjeng.jpg" alt="Vincent Tjeng" width="160" height="160" />
 <div markdown="1">
 
-I am currently a software engineer at Google DeepMind. I work on enabling programmers to effectively
-deploy machine learning in large-scale production systems, with a focus on reducing engineering
-effort and scope for errors. (See [technical details](https://arxiv.org/abs/2304.13033)).
+I am a software engineer at Google DeepMind, where I work on a platform that automatically optimizes
+the prompts teams use in their products and agents. I design its algorithms and infrastructure to
+cut the time and compute it takes to find a better prompt, and work directly with teams to take
+their optimizations from problem framing to launch. The platform has hundreds of users across
+Google, including teams in Search, YouTube, Ads, and Google Photos, and has directly led to major
+launches. ([More about my work](/about/).)
+
+Before this, I worked on enabling programmers to deploy machine learning in large-scale production
+systems ([technical details](https://arxiv.org/abs/2304.13033)).
 
 Outside of work, my hobbies include photography, Cuban salsa, and hiking.
 
