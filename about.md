@@ -17,7 +17,7 @@ Ads, and Google Photos.
 
 My work spans three broad areas:
 
-- _Improving our optimizer_: I develop optimizer changes and validate them on benchmarks built to
+- _Improving our optimizer_: I work on optimizer changes and validate them on benchmarks designed to
   reflect how teams actually run their models, so gains carry over to real use. The changes that
   have made the biggest difference include multimetric optimization, better use of rollout errors to
   guide prompt updates, and pipelining variable-length agent rollouts.
