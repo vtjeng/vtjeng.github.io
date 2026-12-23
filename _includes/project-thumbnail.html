@@ -1,0 +1,12 @@
+{%- comment %} scripts/generate_images.py writes the 480px and 720px versions. {% endcomment %} {%-
+assign name = include.project.image | split: "/" | last | remove: ".webp" %} {%- assign resized =
+"https://storage.googleapis.com/vtjeng-photos/generated/projects/" | append: name %}
+<img
+  src="{{ include.project.image }}"
+  srcset="{{ resized }}-480.webp 480w, {{ resized }}-720.webp 720w, {{ include.project.image }} 1200w"
+  sizes="{{ include.sizes }}"
+  alt="{{ include.project.image_alt | escape }}"
+  width="1200"
+  height="800"
+  loading="lazy"
+/>

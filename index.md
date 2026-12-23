@@ -7,7 +7,7 @@ description: An overview of my current work, hobbies, and research.
 ---
 
 <div class="intro">
-<img src="/assets/images/vincent-tjeng.jpg" alt="Vincent Tjeng" width="160" height="160" />
+<img src="https://storage.googleapis.com/vtjeng-photos/generated/vincent-tjeng.webp" alt="Vincent Tjeng" width="160" height="160" />
 <div markdown="1">
 
 I am a software engineer at Google DeepMind, where I work on a platform that automatically optimizes

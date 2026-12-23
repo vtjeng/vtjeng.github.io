@@ -1,0 +1,392 @@
+{
+  "assets/images/projects/ap-poll.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "k8ys9I+MRYEU1XbLXBhIlQ=="
+  },
+  "assets/images/projects/chess-ratings.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "FM2Jt7SQyN5E5rFKxAooxg=="
+  },
+  "assets/images/projects/hay-day-tileplacer.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "P7/b5eQfgGgf6R8PxrBbvA=="
+  },
+  "assets/images/projects/mipverify.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "nJSEiGlDkDHGD2L83W5PaA=="
+  },
+  "assets/images/projects/session-atlas.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "QPAia4W8FQhI7SGqORqPlA=="
+  },
+  "assets/images/projects/sf-sunset-watch.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "G060V7/c/0KlLIwVc8mzkg=="
+  },
+  "assets/images/projects/tc-leaderboard.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "Nja1b3jWAThCPl8NHfbKoQ=="
+  },
+  "assets/images/projects/tennis-rankings.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "uMeM5kCM0IXA0eo68B+7rQ=="
+  },
+  "assets/images/projects/title-paths.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "6Idend4eRCZ+NQtda8qHAw=="
+  },
+  "assets/images/projects/western-states.webp": {
+    "width": 720,
+    "height": 480,
+    "md5": "asuEhdRzcfTRABNW2EhpJw=="
+  },
+  "assets/images/vincent-tjeng.jpg": {
+    "width": 480,
+    "height": 480,
+    "md5": "2FCuKxKuIvY+c5RaWM+H1A=="
+  },
+  "full_res/cities/DSC_1198.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "TlUSn+v4F4grWw75sOj6iw=="
+  },
+  "full_res/cities/DSC_1304.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "4MW9E42KCxki+V8m/Nc7Iw=="
+  },
+  "full_res/cities/DSC_1814-Pano.jpg": {
+    "width": 2560,
+    "height": 646,
+    "md5": "J7V+83kCzl23bP8aKRqi9A=="
+  },
+  "full_res/cities/DSC_2472-Pano.jpg": {
+    "width": 2560,
+    "height": 1152,
+    "md5": "qMxYeCePZZ82KMtiNZ7Brg=="
+  },
+  "full_res/cities/DSC_5835.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "ZT9c8kkxr+JmMuaYI606gA=="
+  },
+  "full_res/cities/DSC_6934.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "FM02biRkO+pAgOkaxt6Ulw=="
+  },
+  "full_res/cities/DSC_8955.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "P3ysrBzZ+AXo/H+wC6WJAw=="
+  },
+  "full_res/cities/athens/DSC_1007.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "E90LfM5urHSXzw9gc5tTdA=="
+  },
+  "full_res/cities/athens/DSC_1166-Pano-Edit.jpg": {
+    "width": 2560,
+    "height": 853,
+    "md5": "ZekxF96WkjTnkn717SCGkg=="
+  },
+  "full_res/cities/barcelona/DSC_0163.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "tASHuII1u62mj/CnzmoGkA=="
+  },
+  "full_res/cities/barcelona/DSC_0216.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "jXQrXJT0n9jRW5e3UBit1w=="
+  },
+  "full_res/cities/barcelona/DSC_9987.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "poJWBgmbymLevk1EBWX51w=="
+  },
+  "full_res/cities/barcelona/DSC_9992.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "sCPGRme6MkydheDcMHd7nQ=="
+  },
+  "full_res/cities/new_york/DSC_6456-Pano.jpg": {
+    "width": 2560,
+    "height": 701,
+    "md5": "4sl5dRWpQkK5PrzhkW9u6A=="
+  },
+  "full_res/cities/new_york/P1060458.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "1uUKfILROLSW75g9LtvRHQ=="
+  },
+  "full_res/cities/new_york/P1060758.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "60u808OSYjcnPPp1x4nwrw=="
+  },
+  "full_res/cities/new_york/P1060856.jpg": {
+    "width": 2560,
+    "height": 853,
+    "md5": "PnCmY8jlTPPfWahvAGKvHQ=="
+  },
+  "full_res/cities/new_york/P1060864.jpg": {
+    "width": 1440,
+    "height": 480,
+    "md5": "qk8XcB3dvHJw6G3rbjV38Q=="
+  },
+  "full_res/cities/new_york/P1080023-Pano.jpg": {
+    "width": 2560,
+    "height": 801,
+    "md5": "1ei23SrlOe58vBJIsN0+1A=="
+  },
+  "full_res/cities/new_york/P1080775-Pano.jpg": {
+    "width": 2560,
+    "height": 854,
+    "md5": "JtAbQ+hdivWB3lp4md+9IQ=="
+  },
+  "full_res/cities/new_york/P1080830-Pano.jpg": {
+    "width": 2560,
+    "height": 1046,
+    "md5": "t0TeRb6FqykiUX65dVJGrA=="
+  },
+  "full_res/cities/new_york/P1110036.jpg": {
+    "width": 2560,
+    "height": 1440,
+    "md5": "hKfgvOad5kf/X9oYy9kiZQ=="
+  },
+  "full_res/cities/rome/DSC_0239.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "MMP0cJQ2UPECWbnbKj58Xw=="
+  },
+  "full_res/cities/rome/DSC_0345.jpg": {
+    "width": 2560,
+    "height": 853,
+    "md5": "P6aBoNGL4n+Bu13uk99p7g=="
+  },
+  "full_res/cities/rome/DSC_0391.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "Sk8PZnXb4ftWEqReH2jsfg=="
+  },
+  "full_res/cities/rome/DSC_0408.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "Gc0nAeGi7a0Sn6YJu2I48A=="
+  },
+  "full_res/cities/san_francisco/DSC_0398.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "eqJv42GafyOHN8s/f/201w=="
+  },
+  "full_res/cities/san_francisco/DSC_0435.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "yFqXZh1sbjEInTydA8gzIQ=="
+  },
+  "full_res/cities/san_francisco/DSC_3104.jpg": {
+    "width": 2560,
+    "height": 640,
+    "md5": "hSX5/KtCDtz3YGfJdH9mBg=="
+  },
+  "full_res/cities/san_francisco/DSC_3117.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "d3WSNPGSLgt3dF7HxBtFbg=="
+  },
+  "full_res/cities/san_francisco/DSC_5966.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "fufq4ECzTAYdL8L+zWHPbA=="
+  },
+  "full_res/cities/san_francisco/DSC_5976.jpg": {
+    "width": 2560,
+    "height": 853,
+    "md5": "a+WjtpIEhRF6OKDAw6ROeQ=="
+  },
+  "full_res/cities/san_francisco/DSC_6044.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "AuC8lzSmODY6f7P60dGmSw=="
+  },
+  "full_res/cities/san_francisco/DSC_6135.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "Ra1L3hswMspba453XOKdJA=="
+  },
+  "full_res/cities/san_francisco/DSC_6143.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "Qjsr2lh0IIS1tuHRfJPaDw=="
+  },
+  "full_res/misc/DSC_5995.jpg": {
+    "width": 2560,
+    "height": 853,
+    "md5": "ze61CsQg0dvS7nVdxvB5Cg=="
+  },
+  "full_res/nature/DSC_9551.jpg": {
+    "width": 1067,
+    "height": 1600,
+    "md5": "fS0VyH58L4azjLguW3OdFw=="
+  },
+  "full_res/nature/alaska/DSC_4401.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "rPHSGKxy4963SP530IrG9A=="
+  },
+  "full_res/nature/alaska/DSC_5454.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "nRoqXwCnElORkEXnID0UWw=="
+  },
+  "full_res/nature/alaska/DSC_5539.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "wfmfYSZLrLFoIsgFKjpK0Q=="
+  },
+  "full_res/nature/alaska/DSC_5563.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "s38+lBrka0bryjqAn8Dmxw=="
+  },
+  "full_res/nature/california/DSC_1174.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "Uz9X0pOjFrfa2F9l8pC4uw=="
+  },
+  "full_res/nature/california/DSC_1206.jpg": {
+    "width": 1600,
+    "height": 1600,
+    "md5": "mj9/8MEn6+dyVOKC54zhxw=="
+  },
+  "full_res/nature/california/DSC_1542.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "CwsMw2FMy/VGXvylYBWKNA=="
+  },
+  "full_res/nature/california/DSC_6238.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "5DBdg7A7N3TotfQHG+OxgQ=="
+  },
+  "full_res/nature/california/DSC_6274.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "yUAOQSDR4Don2+ZWjQHaIA=="
+  },
+  "full_res/nature/california/DSC_6304.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "YE04aJww/mBP9MWCVW5Tfw=="
+  },
+  "full_res/nature/california/DSC_6331.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "dFukaiG0zD1FCAyUlu00Rg=="
+  },
+  "full_res/nature/california/DSC_6473.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "vLK9/pawFPC9yM8/CY8J2Q=="
+  },
+  "full_res/nature/california/DSC_7084.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "A/fmofyvwzwuZOXBrtPhpQ=="
+  },
+  "full_res/nature/california/DSC_7141.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "O/f0V8XdfUflVf610iZ6Tg=="
+  },
+  "full_res/nature/california/DSC_7207.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "9Rc0qtUqtGyctn6mwP6mNg=="
+  },
+  "full_res/nature/california/DSC_7215.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "XvP+kcp4E2qJlyon1wsw1w=="
+  },
+  "full_res/nature/california/DSC_7346.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "/sB2AFU/7ceEBHhBV3iBcw=="
+  },
+  "full_res/nature/california/DSC_8280.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "lSGSf9AjSADhxaqfY7RJjQ=="
+  },
+  "full_res/nature/california/DSC_8296.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "2aXi6uye7N9LN3MOZ7LO6Q=="
+  },
+  "full_res/nature/north_east/DSC_5080.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "LGoH1V/absA4vKiQWCwzmA=="
+  },
+  "full_res/nature/north_east/DSC_9967-2.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "Ux8gYWMVbKeLmwvFJrLIEg=="
+  },
+  "full_res/nature/north_east/DSC_9968-2.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "nM057/jSuwGZvvpmDQkrCw=="
+  },
+  "full_res/nature/pnw/DSC_5702.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "3bg4b5+LazG54kMUJe9grQ=="
+  },
+  "full_res/nature/pnw/DSC_5811.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "+5Pyx17g6RkeN6u0H8UdHQ=="
+  },
+  "full_res/nature/pnw/DSC_5874.jpg": {
+    "width": 2560,
+    "height": 1280,
+    "md5": "GKvjGKzS0Bj/vyW2YzjhQw=="
+  },
+  "full_res/nature/utah/DSC_2429.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "FBcYew36gnee5ANhKs6yaA=="
+  },
+  "full_res/nature/utah/DSC_2872-HDR-Pano.jpg": {
+    "width": 2560,
+    "height": 853,
+    "md5": "8uTAqurJrMgYOMDpoY3mvQ=="
+  },
+  "full_res/nature/utah/DSC_2883.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "8oq8XCKv9wvusuiX0XrCLg=="
+  },
+  "full_res/nature/utah/DSC_2908.jpg": {
+    "width": 2400,
+    "height": 1600,
+    "md5": "0cCkqLttOilm7YkzUgdkKQ=="
+  },
+  "opengraph_card/DSC_4488_singapore_mount_faber.jpg": {
+    "width": 1200,
+    "height": 630,
+    "md5": "e/NXXl1DYTM3u8lnCh8Vrw=="
+  }
+}

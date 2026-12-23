@@ -6,26 +6,40 @@ description: Some of my favourite photos.
 image: /assets/images/DSC_2472-Pano.jpg
 ---
 
-<!-- Gallery names match the keys in the PHOTO_GALLERY_DATA object -->
-<h2>Cities</h2>
-<div id="citiesGallery" class="photo-gallery"></div>
-
-<h2>Misc</h2>
-<div id="miscGallery" class="photo-gallery"></div>
-
-<h2>Nature</h2>
-<div id="natureGallery" class="photo-gallery"></div>
-
-<div id="photoModal" class="modal">
-  <span class="close" onclick="closeModal()">&times;</span>
-  <button id="prevButton" class="modal-nav-button" onclick="navigatePhotos(-1)">&#10094;</button>
-  <button id="nextButton" class="modal-nav-button" onclick="navigatePhotos(1)">&#10095;</button>
-  <div id="modalImageContainer">
-    <img id="modalImage" src="" alt="Large" />
-    <div id="modalLoadingIndicator" class="loading-indicator">
-      <div class="loading-spinner"></div>
-    </div>
-  </div>
+<!-- Photos live in _data/photos.yml. Without JavaScript, each thumbnail links to its original. -->
+{%- assign bucket = "https://storage.googleapis.com/vtjeng-photos/" %} {%- for section in
+site.data.photos %} {%- assign first_section = forloop.first %}
+<h2>{{ section[0] | capitalize }}</h2>
+<div class="photo-gallery">
+  {%- for photo in section[1] %} {%- assign source = "full_res/" | append: photo.path %} {%- assign
+  size = site.data.generated_images[source] %} {%- assign webp = photo.path | replace: ".jpg",
+  ".webp" %} {%- comment %} Only the first photo is sure to be on the first screen. {% endcomment %}
+  {%- assign loading = "lazy" %} {%- if first_section and forloop.first %} {%- assign loading =
+  "eager" %} {%- endif %}
+  <a
+    class="photo-gallery-item"
+    href="{{ bucket }}full_res/{{ photo.path }}"
+    data-large="{{ bucket }}generated/photos/large/{{ webp }}"
+  >
+    <img
+      src="{{ bucket }}generated/photos/thumb/{{ webp }}"
+      alt="{{ photo.alt | escape }}"
+      width="{{ size.width }}"
+      height="{{ size.height }}"
+      loading="{{ loading }}"
+    />
+  </a>
+  {%- endfor %}
 </div>
+{%- endfor %}
+
+<dialog id="photoModal" class="modal" aria-label="Photo viewer">
+  <img id="modalImage" alt="" />
+  <div class="loading-spinner"></div>
+  <button id="prevButton" class="modal-nav-button" aria-label="Previous photo">&#10094;</button>
+  <button id="nextButton" class="modal-nav-button" aria-label="Next photo">&#10095;</button>
+  <a id="originalLink" class="modal-original" target="_blank" rel="noopener">Full resolution</a>
+  <button id="closeButton" class="modal-close" aria-label="Close">&times;</button>
+</dialog>
 
 <script type="module" src="/assets/js/photo-gallery.js"></script>

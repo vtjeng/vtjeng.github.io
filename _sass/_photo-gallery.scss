@@ -32,66 +32,50 @@
   }
 }
 
-/* Modal styles */
+/* Full-window viewer, a <dialog> that photo-gallery.js opens */
 .modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.9);
-  /* Ensure modal is relative to viewport, not page content */
+  max-width: none;
+  max-height: none;
   margin: 0;
   padding: 0;
+  border: 0;
+  background-color: rgba(0, 0, 0, 0.9);
 
-  #modalImageContainer {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 85vw; /* Reduced from 95vw to leave space for buttons */
-    height: 95vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1; /* Ensure it's above the modal background */
-
-    img {
-      max-width: 85vw; /* Match container width */
-      max-height: 95vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-    }
+  &::backdrop {
+    background: none;
   }
 
-  .loading-indicator {
+  #modalImage {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: white;
+    inset: 0;
+    margin: auto;
+    /* Leaves space for the buttons. JavaScript sets --ratio, so the thumbnail and the large version
+       fill the same space. */
+    width: min(85vw, 95vh * var(--ratio));
+    aspect-ratio: var(--ratio);
+  }
+
+  .loading-spinner {
     display: none;
-
-    .loading-spinner {
-      width: 50px;
-      height: 50px;
-      border: 3px solid rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      border-top-color: white;
-      animation: spin 1s linear infinite;
-    }
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    pointer-events: none;
+    /* The delay keeps the spinner from flashing when the photo is already cached. */
+    animation:
+      spin 1s linear infinite,
+      appear 0s 0.2s backwards;
   }
 
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
+  &.loading .loading-spinner {
+    display: block;
   }
 
   .modal-nav-button {
@@ -99,7 +83,6 @@
     top: 50%;
     transform: translateY(-50%);
     background: rgba(0, 0, 0, 0.5);
-    z-index: 2; /* Ensure buttons are above the image container */
     color: white;
     border: none;
     padding: 15px 20px;
@@ -120,14 +103,39 @@
     }
   }
 
-  .close {
+  .modal-close {
     position: absolute;
     top: 15px;
     right: 35px;
+    padding: 0;
+    border: 0;
+    background: none;
     color: #f1f1f1;
     font-size: 40px;
     font-weight: bold;
     cursor: pointer;
-    z-index: 2; /* Ensure close button is above the image container */
+  }
+
+  .modal-original {
+    position: absolute;
+    right: 20px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #f1f1f1;
+    font-size: 14px;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
   }
 }
