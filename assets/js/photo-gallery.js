@@ -3,27 +3,39 @@
 
 const links = [...document.querySelectorAll(".photo-gallery-item")];
 const modal = document.getElementById("photoModal");
-const modalImage = document.getElementById("modalImage");
 const originalLink = document.getElementById("originalLink");
 
 // Loads the large version off screen. Reusing one image cancels the previous download when the
 // viewer moves to another photo or closes.
 const loader = new Image();
 let current = 0;
+let modalImage = document.getElementById("modalImage");
+
+const linkAt = (index) => links[(index + links.length) % links.length];
 
 async function show(index, direction = 1) {
   current = (index + links.length) % links.length;
   const link = links[current];
   const thumbnail = link.querySelector("img");
 
-  // The thumbnail fills the photo's final space until the large version is ready.
+  // The thumbnail fills the photo's final space until the large version is ready. Each photo gets a
+  // new element, because an <img> whose `src` changes keeps showing the old picture, stretched to the
+  // new proportions, until the new one loads.
+  const image = new Image();
+  image.id = "modalImage";
+  image.alt = thumbnail.alt;
+  image.decoding = "sync";
   const ratio = thumbnail.getAttribute("width") / thumbnail.getAttribute("height");
-  modalImage.style.setProperty("--ratio", ratio);
-  modalImage.src = thumbnail.src;
-  modalImage.alt = thumbnail.alt;
+  image.style.setProperty("--ratio", ratio);
+  image.src = thumbnail.src;
+  modalImage.replaceWith(image);
+  modalImage = image;
   originalLink.href = link.href;
   modal.classList.add("loading");
   if (!modal.open) modal.showModal();
+
+  // The gallery loads thumbnails lazily, so the neighbours' may be missing.
+  for (const step of [-1, 1]) linkAt(current + step).querySelector("img").loading = "eager";
 
   loader.src = link.dataset.large;
   let failed = false;
@@ -38,8 +50,7 @@ async function show(index, direction = 1) {
   if (failed) return;
   modalImage.src = link.dataset.large;
 
-  const next = links[(current + direction + links.length) % links.length];
-  new Image().src = next.dataset.large;
+  new Image().src = linkAt(current + direction).dataset.large;
 }
 
 const step = (direction) => show(current + direction, direction);
