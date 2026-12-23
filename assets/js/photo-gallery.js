@@ -5,10 +5,9 @@ const links = [...document.querySelectorAll(".photo-gallery-item")];
 const modal = document.getElementById("photoModal");
 const originalLink = document.getElementById("originalLink");
 
-// Loads the large version off screen. Reusing one image cancels the previous download when the
-// viewer moves to another photo or closes.
-const loader = new Image();
 let current = 0;
+// Loads the current photo's large version off screen.
+let loader = new Image();
 let modalImage = document.getElementById("modalImage");
 
 const linkAt = (index) => links[(index + links.length) % links.length];
@@ -37,15 +36,20 @@ async function show(index, direction = 1) {
   // The gallery loads thumbnails lazily, so the neighbours' may be missing.
   for (const step of [-1, 1]) linkAt(current + step).querySelector("img").loading = "eager";
 
-  loader.src = link.dataset.large;
+  // Each photo gets its own loader. If they shared one, cancelling an old download could also fail the
+  // new one, which would leave the thumbnail on screen.
+  loader.removeAttribute("src");
+  const large = new Image();
+  loader = large;
+  large.src = link.dataset.large;
   let failed = false;
   try {
-    await loader.decode();
+    await large.decode();
   } catch {
     failed = true;
   }
   // By now the viewer may have closed or moved to another photo.
-  if (!modal.open || links[current] !== link) return;
+  if (!modal.open || loader !== large) return;
   modal.classList.remove("loading");
   if (failed) return;
   modalImage.src = link.dataset.large;
@@ -76,5 +80,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") step(-1);
   if (event.key === "ArrowRight") step(1);
 });
-// Escape also closes the dialog.
-modal.addEventListener("close", () => loader.removeAttribute("src"));
+// Escape also closes the dialog. This event arrives late enough for the viewer to have reopened.
+modal.addEventListener("close", () => {
+  if (!modal.open) loader.removeAttribute("src");
+});
