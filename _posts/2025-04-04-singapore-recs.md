@@ -10,7 +10,7 @@ image: https://storage.googleapis.com/vtjeng-photos/opengraph_card/DSC_4488_sing
 
 {% assign photo = site.data.generated_images["opengraph_card/DSC_4488_singapore_mount_faber.jpg"] %}
 <img
-  src="https://storage.googleapis.com/vtjeng-photos/{{ photo.files.large }}"
+  src="{{ site.photo_bucket }}/{{ photo.files.large }}"
   alt="View of Singapore from Mount Faber"
   width="1200"
   height="630"

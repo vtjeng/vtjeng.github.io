@@ -70,7 +70,9 @@ document.getElementById("closeButton").addEventListener("click", () => modal.clo
 modal.addEventListener("click", (event) => {
   if (event.target === modal) modal.close();
 });
-modal.addEventListener("keydown", (event) => {
+// On the document, so that the arrow keys work wherever a click has left the focus.
+document.addEventListener("keydown", (event) => {
+  if (!modal.open) return;
   if (event.key === "ArrowLeft") step(-1);
   if (event.key === "ArrowRight") step(1);
 });

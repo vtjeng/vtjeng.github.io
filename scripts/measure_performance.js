@@ -122,9 +122,10 @@ function serve(directory, certificate) {
     res.writeHead(200, headers).end(body);
   });
   return new Promise((resolve) => {
-    server.listen(0, () =>
+    // Only this machine can connect.
+    server.listen(0, "127.0.0.1", () =>
       resolve({
-        origin: `https://localhost:${server.address().port}`,
+        origin: `https://127.0.0.1:${server.address().port}`,
         close: () => server.close(),
       }),
     );

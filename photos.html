@@ -7,8 +7,7 @@ image: /assets/images/DSC_2472-Pano.jpg
 ---
 
 <!-- Photos live in _data/photos.yml. Without JavaScript, each thumbnail links to its original. -->
-{%- assign bucket = "https://storage.googleapis.com/vtjeng-photos/" %} {%- for section in
-site.data.photos %} {%- assign first_section = forloop.first %}
+{%- for section in site.data.photos %} {%- assign first_section = forloop.first %}
 <h2>{{ section[0] | capitalize }}</h2>
 <div class="photo-gallery">
   {%- for photo in section[1] %} {%- assign source = "full_res/" | append: photo.path %} {%- assign
@@ -17,11 +16,11 @@ site.data.photos %} {%- assign first_section = forloop.first %}
   forloop.first %} {%- assign loading = "eager" %} {%- endif %}
   <a
     class="photo-gallery-item"
-    href="{{ bucket }}full_res/{{ photo.path }}"
-    data-large="{{ bucket }}{{ image.files.large }}"
+    href="{{ site.photo_bucket }}/full_res/{{ photo.path }}"
+    data-large="{{ site.photo_bucket }}/{{ image.files.large }}"
   >
     <img
-      src="{{ bucket }}{{ image.files.thumb }}"
+      src="{{ site.photo_bucket }}/{{ image.files.thumb }}"
       alt="{{ photo.alt | escape }}"
       width="{{ image.width }}"
       height="{{ image.height }}"

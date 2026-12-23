@@ -8,7 +8,7 @@ description: An overview of my current work, hobbies, and research.
 
 <div class="intro">
 {% assign portrait = site.data.generated_images["assets/images/vincent-tjeng.jpg"] %}
-<img src="https://storage.googleapis.com/vtjeng-photos/{{ portrait.files.small }}" alt="Vincent Tjeng" width="160" height="160" />
+<img src="{{ site.photo_bucket }}/{{ portrait.files.small }}" alt="Vincent Tjeng" width="160" height="160" />
 <div markdown="1">
 
 I am a software engineer at Google DeepMind, where I work on a platform that automatically optimizes

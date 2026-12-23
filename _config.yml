@@ -13,6 +13,9 @@ permalink: /:categories/:year/:month/:day/:title
 # the site.
 timezone: America/Los_Angeles
 
+# Holds the original photos and the resized images from scripts/generate_images.py.
+photo_bucket: https://storage.googleapis.com/vtjeng-photos
+
 ## For `jekyll-seo-tag`
 # https://github.com/jekyll/jekyll-seo-tag/blob/v2.6.1/docs/usage.md
 

@@ -44,6 +44,8 @@ MANIFEST = ROOT / "_data/generated_images.json"
 BUCKET = "vtjeng-photos"
 # The file at a given name never changes, so browsers can keep it for a year.
 CACHE_CONTROL = "public,max-age=31536000,immutable"
+# Seconds without a response before a request fails, so that a stalled one cannot hang CI.
+TIMEOUT = 60
 
 # Panoramas in the gallery exceed Pillow's default limit, which guards against untrusted files.
 Image.MAX_IMAGE_PIXELS = None
@@ -75,19 +77,22 @@ def load_jobs():
     for photos in yaml.safe_load((ROOT / "_data/photos.yml").read_text()).values():
         jobs.update((f"full_res/{photo['path']}", PHOTO) for photo in photos)
     for projects in yaml.safe_load((ROOT / "_data/projects.yml").read_text()).values():
-        jobs.update((project["image"].lstrip("/"), PROJECT) for project in projects)
+        for project in projects:
+            if not project["image"].startswith("/"):
+                sys.exit(f"_data/projects.yml: start the image path with a slash: {project['image']}")
+            jobs[project["image"].removeprefix("/")] = PROJECT
     return jobs
 
 
 def list_bucket():
-    """Map the name of each object in the bucket to its MD5 hash."""
+    """Map the name of each object in the bucket to its MD5 hash, or None if it was uploaded in parts."""
     hashes = {}
     query = {"fields": "items(name,md5Hash),nextPageToken"}
     while True:
         url = f"https://storage.googleapis.com/storage/v1/b/{BUCKET}/o?{urllib.parse.urlencode(query)}"
-        with urllib.request.urlopen(url) as response:
+        with urllib.request.urlopen(url, timeout=TIMEOUT) as response:
             page = json.load(response)
-        hashes.update((item["name"], item["md5Hash"]) for item in page["items"])
+        hashes.update((item["name"], item.get("md5Hash")) for item in page["items"])
         if "nextPageToken" not in page:
             return hashes
         query["pageToken"] = page["nextPageToken"]
@@ -102,7 +107,7 @@ def read(source):
     if (ROOT / source).is_file():
         return (ROOT / source).read_bytes()
     url = f"https://storage.googleapis.com/{BUCKET}/{urllib.parse.quote(source)}"
-    with urllib.request.urlopen(url) as response:
+    with urllib.request.urlopen(url, timeout=TIMEOUT) as response:
         return response.read()
 
 
@@ -111,7 +116,7 @@ def is_current(source, settings, entry, bucket):
         return False
     if any(file not in bucket for file in entry["files"].values()):
         return False
-    return entry["md5"] == (bucket[source] if source in bucket else md5(read(source)))
+    return entry["md5"] == (bucket.get(source) or md5(read(source)))
 
 
 def resize(image, settings):
@@ -131,11 +136,13 @@ def generate(source, settings, directory):
     data = read(source)
     image = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
     profile = image.info.get("icc_profile")
-    image = image.convert("RGB")
+    # A grey or CMYK profile only applies to an image that is still in that mode.
+    if not profile or image.mode not in ("L", "CMYK"):
+        image = image.convert("RGB")
     if profile:
         # The outputs carry no profile, which browsers read as sRGB.
         image = ImageCms.profileToProfile(
-            image, io.BytesIO(profile), ImageCms.createProfile("sRGB")
+            image, io.BytesIO(profile), ImageCms.createProfile("sRGB"), outputMode="RGB"
         )
 
     sizes, files = [], {}
