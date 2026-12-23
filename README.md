@@ -13,10 +13,13 @@ The key differences are:
   - `head.html` is modified to allow for custom titles.
   - `footer.html` is modified to include only the social links, removing descriptions and contact
     details.
-  - `custom-head.html` adds a favicon, preloads the site fonts, and adds Font Awesome.
+  - `custom-head.html` adds a favicon and preloads the site fonts.
 
-> :pencil: Note that custom CSS is specified `assets/css/style.scss` (as referenced in the vendored
-> version of `_includes/head.html`), rather than in `assets/main.css`.
+> :pencil: Note that custom CSS is specified in `_includes/style.scss`, which the vendored version
+> of `_includes/head.html` compiles into each page, rather than in `assets/main.css`.
+
+The footer icons in `_includes/icons/` come from [Font Awesome Free](https://fontawesome.com/)
+7.3.0.
 
 ### Favicon
 
@@ -37,10 +40,30 @@ assets/favicon/
 └── site.webmanifest
 ```
 
+### Photos and other images
+
+Pages show resized WebP copies of the original images, stored under `gs://vtjeng-photos/generated/`.
+To add a photo to the gallery:
+
+1. Upload the original to `gs://vtjeng-photos/full_res/`.
+2. Add a line for it to `_data/photos.yml`.
+3. Generate and upload the resized copies with [uv](https://docs.astral.sh/uv/) and the
+   [gcloud CLI](https://cloud.google.com/sdk/docs/install), then commit
+   `_data/generated_images.json`:
+
+   ```sh
+   uv run scripts/generate_images.py
+   ```
+
+Run the script after adding or replacing a project thumbnail, too. It skips images that are already
+up to date, and CI fails if any are not. Uploads take effect on the live site at once, before the
+commit that uses them is merged.
+
 ### Hosting and project-site proxies
 
 Cloudflare Pages builds this repository and serves it at `vtjeng.com`. GitHub Pages also builds the
-repository at `vtjeng.github.io`.
+repository at `vtjeng.github.io`. The `_headers` file sets how long browsers cache files from
+`vtjeng.com`; GitHub Pages ignores it.
 
 The route files under `functions/` expose selected GitHub Pages project sites at their former
 `vtjeng.com/<repository>/` URLs. Each route calls the shared proxy in
@@ -73,3 +96,33 @@ Above instructions are from [the official Jekyll site](https://jekyllrb.com/docs
 ```sh
 bundle update
 ```
+
+### Measuring performance
+
+`scripts/measure_performance.js` compares how fast built copies of the site load. It needs
+Playwright (`npm install -g playwright && npx playwright install chromium`) and `openssl`.
+
+1. Build the version to compare against, such as `master`, from a separate checkout:
+
+   ```sh
+   git worktree add /tmp/baseline master
+   (cd /tmp/baseline && bundle exec jekyll build --destination /tmp/before)
+   git worktree remove /tmp/baseline
+   ```
+
+2. Build the working tree:
+
+   ```sh
+   bundle exec jekyll build --destination /tmp/after
+   ```
+
+3. Measure both:
+
+   ```sh
+   NODE_PATH=$(npm root -g) node scripts/measure_performance.js /tmp/before /tmp/after
+   ```
+
+The script prints load times, layout shift and transfer sizes for each page, and times for the photo
+viewer, on a throttled phone and a throttled laptop. Pass `--runs N` before the directories to
+change the number of runs from five. Compare results only within one invocation, because timings
+depend on the machine.
