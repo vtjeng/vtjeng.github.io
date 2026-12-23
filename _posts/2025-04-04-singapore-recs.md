@@ -4,10 +4,10 @@ title: "Singapore: Travel Recommendations"
 date: 2025-04-04 12:00:00 -0800
 categories: general
 description: My personal picks for Singapore, outside of what great travel guides already recommend.
+# /blog/ shows the first paragraph, so leave no blank line between `assign` and the image below.
 image: https://storage.googleapis.com/vtjeng-photos/opengraph_card/DSC_4488_singapore_mount_faber.jpg
 ---
 
-{% comment %} Leave no blank line before the image: /blog/ shows the first paragraph. {% endcomment %}
 {% assign photo = site.data.generated_images["opengraph_card/DSC_4488_singapore_mount_faber.jpg"] %}
 <img
   src="https://storage.googleapis.com/vtjeng-photos/{{ photo.files.large }}"
