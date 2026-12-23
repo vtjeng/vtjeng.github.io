@@ -25,6 +25,23 @@
   src: url("/assets/fonts/space-grotesk-500.woff2") format("woff2");
 }
 
+// Arial shows until the fonts above load. Scaling it to match their widths keeps most lines from
+// rewrapping, and the page from jumping, when the fonts swap. 107% is the average ratio for the
+// site's headings. For body text, whose average is 101%, 102% was the best of the values tried: at
+// common window sizes, no first screen moved on desktop and few did on phones. Systems without
+// Arial, such as Android, fall through to their default font.
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial");
+  size-adjust: 102%;
+}
+
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial");
+  size-adjust: 107%;
+}
+
 h1,
 h2,
 h3,
@@ -196,6 +213,12 @@ h6,
   }
 }
 
+// Lets an image with `width` and `height` attributes, which reserve its space, shrink to fit.
+.post-content img,
+.post-list img {
+  height: auto;
+}
+
 .main-links {
   text-align: center;
 }
@@ -263,8 +286,12 @@ a:hover {
     }
   }
 
-  i {
+  // The dimensions and alignment match Font Awesome's icon font.
+  .icon {
+    width: 1.25em;
+    height: 1em;
     margin-right: 5px;
+    vertical-align: -0.125em;
   }
 
   // On touch screens, padding gives each labelled link a tap target at least 44px tall; the gap
@@ -286,7 +313,7 @@ a:hover {
       font-size: 1.2rem;
     }
 
-    i {
+    .icon {
       margin-right: 0;
     }
 
