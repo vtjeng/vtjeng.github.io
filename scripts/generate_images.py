@@ -9,9 +9,14 @@
     uv run scripts/generate_images.py --check    # fail if anything is missing or out of date
 
 Sources are the photos in _data/photos.yml, the thumbnails in _data/projects.yml and IMAGES below.
-Originals are only read. Outputs go under generated/ in the bucket. _data/generated_images.json
-records each source's hash and the size of its largest output, which pages use to reserve space
-before an image loads.
+Originals are only read. Outputs go under generated/ in the bucket, which the live site and every
+preview share. Each output's name contains a hash of its contents and uploads never overwrite, so
+generating an image cannot change a page that is already published. Pages find their images through
+_data/generated_images.json: committing it is what puts new images on the site, and reverting it
+brings the old ones back. For the same reason, do not delete old files from generated/.
+
+--check also notices changed settings and originals replaced under the same name. Use --force after
+changing how this script processes images.
 
 Uploading needs the gcloud CLI and write access to the bucket. --check needs neither, because the
 bucket is public.
@@ -37,54 +42,40 @@ from PIL import Image, ImageCms, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "_data/generated_images.json"
 BUCKET = "vtjeng-photos"
-# Browsers keep an image for a day, so a replaced one reaches returning visitors by then.
-CACHE_CONTROL = "public,max-age=86400"
+# The file at a given name never changes, so browsers can keep it for a year.
+CACHE_CONTROL = "public,max-age=31536000,immutable"
 
 # Panoramas in the gallery exceed Pillow's default limit, which guards against untrusted files.
 Image.MAX_IMAGE_PIXELS = None
 
 
-def cover(width, height):
-    """Shrink until the image just covers the box, so that CSS can crop it to fill the box."""
-    return lambda w, h: max(width / w, height / h)
-
-
-def within(width, height):
-    """Shrink until the image fits inside the box."""
-    return lambda w, h: min(width / w, height / h)
-
-
-# Each entry maps a source, which is a path in the repository or in the bucket, to its outputs. An
-# output is a path under generated/, a scaling rule and a WebP quality.
+# Each source, which is a path in the repository or in the bucket, maps to its outputs. An output has
+# a name, by which pages refer to it, and settings:
+#   cover WxH    shrink until the image just covers the box, so that CSS can crop it to fill the box
+#   within WxH   shrink until the image fits inside the box
+#   qN           WebP quality
 IMAGES = {
     # The homepage shows the portrait at 160px, so 480px is sharp on a 3x screen.
-    "assets/images/vincent-tjeng.jpg": [("vincent-tjeng.webp", within(480, 480), 80)],
-    "opengraph_card/DSC_4488_singapore_mount_faber.jpg": [
-        ("posts/DSC_4488_singapore_mount_faber.webp", within(1200, 1200), 80)
-    ],
+    "assets/images/vincent-tjeng.jpg": {"small": "within 480x480 q80"},
+    "opengraph_card/DSC_4488_singapore_mount_faber.jpg": {"large": "within 1200x1200 q80"},
 }
+PHOTO = {
+    # Gallery cells are 3:2 and at most about 400px wide.
+    "thumb": "cover 800x533 q80",
+    # The viewer fills 85% of the window's width: 2448px on a 1440px-wide 2x screen.
+    "large": "within 2560x1600 q80",
+}
+# Both widths give whole-pixel heights at 3:2. The higher quality keeps the text in charts and
+# screenshots crisp.
+PROJECT = {"small": "within 480x480 q85", "large": "within 720x720 q85"}
 
 
 def load_jobs():
     jobs = dict(IMAGES)
     for photos in yaml.safe_load((ROOT / "_data/photos.yml").read_text()).values():
-        for photo in photos:
-            name = Path(photo["path"]).with_suffix(".webp")
-            jobs[f"full_res/{photo['path']}"] = [
-                # Gallery cells are 3:2 and at most about 400px wide.
-                (f"photos/thumb/{name}", cover(800, 533), 80),
-                # The viewer fills 85% of the window's width: 2448px on a 1440px-wide 2x screen.
-                (f"photos/large/{name}", within(2560, 1600), 80),
-            ]
+        jobs.update((f"full_res/{photo['path']}", PHOTO) for photo in photos)
     for projects in yaml.safe_load((ROOT / "_data/projects.yml").read_text()).values():
-        for project in projects:
-            source = project["image"].lstrip("/")
-            # Both widths give whole-pixel heights at 3:2. The higher quality keeps the text in charts
-            # and screenshots crisp.
-            jobs[source] = [
-                (f"projects/{Path(source).stem}-{width}.webp", within(width, width), 85)
-                for width in (480, 720)
-            ]
+        jobs.update((project["image"].lstrip("/"), PROJECT) for project in projects)
     return jobs
 
 
@@ -115,13 +106,28 @@ def read(source):
         return response.read()
 
 
-def is_current(source, outputs, entry, bucket):
-    if entry is None or any(f"generated/{path}" not in bucket for path, _, _ in outputs):
+def is_current(source, settings, entry, bucket):
+    if entry is None or entry["settings"] != settings:
+        return False
+    if any(file not in bucket for file in entry["files"].values()):
         return False
     return entry["md5"] == (bucket[source] if source in bucket else md5(read(source)))
 
 
-def generate(source, directory):
+def resize(image, settings):
+    fit, box, quality = settings.split()
+    ratios = [side / full for side, full in zip(map(int, box.split("x")), image.size)]
+    scale = min(1, {"cover": max, "within": min}[fit](ratios))
+    size = tuple(round(side * scale) for side in image.size)
+    output = io.BytesIO()
+    image.resize(size, Image.Resampling.LANCZOS).save(
+        output, "WEBP", quality=int(quality.removeprefix("q")), method=6, icc_profile=None
+    )
+    return size, output.getvalue()
+
+
+def generate(source, settings, directory):
+    """Write a source's outputs to the directory and return its entry in the manifest."""
     data = read(source)
     image = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
     profile = image.info.get("icc_profile")
@@ -132,25 +138,29 @@ def generate(source, directory):
             image, io.BytesIO(profile), ImageCms.createProfile("sRGB")
         )
 
-    sizes = []
-    for path, scale_for, quality in load_jobs()[source]:
-        scale = min(1, scale_for(*image.size))
-        size = tuple(round(side * scale) for side in image.size)
-        target = directory / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        image.resize(size, Image.Resampling.LANCZOS).save(
-            target, "WEBP", quality=quality, method=6, icc_profile=None
-        )
+    sizes, files = [], {}
+    for name, setting in settings.items():
+        size, output = resize(image, setting)
+        digest = hashlib.sha256(output).hexdigest()[:16]
+        file = f"generated/{Path(source).stem}-{name}-{digest}.webp"
+        (directory / file).write_bytes(output)
         sizes.append(size)
+        files[name] = file
     width, height = max(sizes)
-    return {"width": width, "height": height, "md5": md5(data)}
+    return {
+        "md5": md5(data),
+        "settings": settings,
+        "files": files,
+        "width": width,
+        "height": height,
+    }
 
 
 def upload(directory):
-    """Copy a directory called generated, with everything in it, to the bucket."""
+    """Copy the generated directory to the bucket, leaving files that are already there alone."""
     subprocess.run(
-        ["gcloud", "storage", "cp", "--recursive", f"--cache-control={CACHE_CONTROL}"]
-        + [str(directory), f"gs://{BUCKET}/"],
+        ["gcloud", "storage", "cp", "--recursive", "--no-clobber"]
+        + [f"--cache-control={CACHE_CONTROL}", str(directory / "generated"), f"gs://{BUCKET}/"],
         check=True,
     )
 
@@ -167,8 +177,8 @@ def main():
     bucket = list_bucket()
     outdated = [
         source
-        for source, outputs in jobs.items()
-        if args.force or not is_current(source, outputs, manifest.get(source), bucket)
+        for source, settings in jobs.items()
+        if args.force or not is_current(source, settings, manifest.get(source), bucket)
     ]
 
     if args.check:
@@ -181,8 +191,11 @@ def main():
 
     if outdated:
         with tempfile.TemporaryDirectory() as temporary, ProcessPoolExecutor() as pool:
-            directory = Path(temporary) / "generated"
-            for source, entry in zip(outdated, pool.map(generate, outdated, repeat(directory))):
+            directory = Path(temporary)
+            (directory / "generated").mkdir()
+            settings = [jobs[source] for source in outdated]
+            entries = pool.map(generate, outdated, settings, repeat(directory))
+            for source, entry in zip(outdated, entries):
                 manifest[source] = entry
                 print(source)
             upload(directory)

@@ -7,8 +7,10 @@ description: My personal picks for Singapore, outside of what great travel guide
 image: https://storage.googleapis.com/vtjeng-photos/opengraph_card/DSC_4488_singapore_mount_faber.jpg
 ---
 
+{% comment %} Leave no blank line before the image: /blog/ shows the first paragraph. {% endcomment %}
+{% assign photo = site.data.generated_images["opengraph_card/DSC_4488_singapore_mount_faber.jpg"] %}
 <img
-  src="https://storage.googleapis.com/vtjeng-photos/generated/posts/DSC_4488_singapore_mount_faber.webp"
+  src="https://storage.googleapis.com/vtjeng-photos/{{ photo.files.large }}"
   alt="View of Singapore from Mount Faber"
   width="1200"
   height="630"

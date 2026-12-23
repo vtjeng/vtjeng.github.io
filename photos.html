@@ -12,20 +12,19 @@ site.data.photos %} {%- assign first_section = forloop.first %}
 <h2>{{ section[0] | capitalize }}</h2>
 <div class="photo-gallery">
   {%- for photo in section[1] %} {%- assign source = "full_res/" | append: photo.path %} {%- assign
-  size = site.data.generated_images[source] %} {%- assign webp = photo.path | replace: ".jpg",
-  ".webp" %} {%- comment %} Only the first photo is sure to be on the first screen. {% endcomment %}
-  {%- assign loading = "lazy" %} {%- if first_section and forloop.first %} {%- assign loading =
-  "eager" %} {%- endif %}
+  image = site.data.generated_images[source] %} {%- comment %} Only the first photo is sure to be on
+  the first screen. {% endcomment %} {%- assign loading = "lazy" %} {%- if first_section and
+  forloop.first %} {%- assign loading = "eager" %} {%- endif %}
   <a
     class="photo-gallery-item"
     href="{{ bucket }}full_res/{{ photo.path }}"
-    data-large="{{ bucket }}generated/photos/large/{{ webp }}"
+    data-large="{{ bucket }}{{ image.files.large }}"
   >
     <img
-      src="{{ bucket }}generated/photos/thumb/{{ webp }}"
+      src="{{ bucket }}{{ image.files.thumb }}"
       alt="{{ photo.alt | escape }}"
-      width="{{ size.width }}"
-      height="{{ size.height }}"
+      width="{{ image.width }}"
+      height="{{ image.height }}"
       loading="{{ loading }}"
     />
   </a>

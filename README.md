@@ -56,8 +56,12 @@ To add a photo to the gallery:
    ```
 
 Run the script after adding or replacing a project thumbnail, too. It skips images that are already
-up to date, and CI fails if any are not. Uploads take effect on the live site at once, before the
-commit that uses them is merged.
+up to date, and CI fails if any are not.
+
+The live site and all previews share the bucket, but generating images cannot affect the live site.
+Each generated file has a hash of its contents in its name and is never overwritten, and pages use
+the names in `_data/generated_images.json`. New images therefore go live when that file is merged,
+and reverting it restores the old ones. Do not delete old files from `generated/`.
 
 ### Hosting and project-site proxies
 
