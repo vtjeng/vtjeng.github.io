@@ -4,10 +4,17 @@ title: "Singapore: Travel Recommendations"
 date: 2025-04-04 12:00:00 -0800
 categories: general
 description: My personal picks for Singapore, outside of what great travel guides already recommend.
+# /blog/ shows the first paragraph, so leave no blank line between `assign` and the image below.
 image: https://storage.googleapis.com/vtjeng-photos/opengraph_card/DSC_4488_singapore_mount_faber.jpg
 ---
 
-![View of Singapore from Mount Faber](https://storage.googleapis.com/vtjeng-photos/opengraph_card/DSC_4488_singapore_mount_faber.jpg)
+{% assign photo = site.data.generated_images["opengraph_card/DSC_4488_singapore_mount_faber.jpg"] %}
+<img
+  src="{{ site.photo_bucket }}/{{ photo.files.large }}"
+  alt="View of Singapore from Mount Faber"
+  width="1200"
+  height="630"
+/>
 
 _Downtown skyscrapers frame Singapore's first ever public housing estate at Tiong Bahru._
 
@@ -111,8 +118,8 @@ comprehensive!
 
 ### Hikes
 
-Singapore's doesn't have the most stunning nature, but I find hiking through the city a fun way to
-see it. Some recommendations
+Singapore doesn't have the most stunning nature, but I find hiking through the city a fun way to see
+it. Some recommendations
 
 - The [Southern Ridges](https://en.wikipedia.org/wiki/Southern_Ridges) is a set of parks with unique
   views of Singapore's skyline.

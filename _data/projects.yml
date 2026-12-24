@@ -1,5 +1,6 @@
 # Projects listed on /projects/, in the order shown. Descriptions are Markdown. Thumbnails are 3:2
-# (1200x800) WebP files in assets/images/projects/.
+# (1200x800) WebP files in assets/images/projects/. After adding or replacing one, run
+# `uv run scripts/generate_images.py`, which writes the smaller versions that pages show.
 #
 # The AP Poll, Tennis Rankings and Chess Ratings trackers draw their own thumbnails to dist/thumbnail.png
 # (see the link card row of each repository's README). Convert one with Pillow:

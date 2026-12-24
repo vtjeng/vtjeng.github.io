@@ -9,6 +9,13 @@ url: https://vtjeng.com
 # still writes each post to a `.html` file.
 permalink: /:categories/:year/:month/:day/:title
 
+# Post URLs contain the date, which would otherwise depend on the time zone of the machine that builds
+# the site.
+timezone: America/Los_Angeles
+
+# Holds the original photos and the resized images from scripts/generate_images.py.
+photo_bucket: https://storage.googleapis.com/vtjeng-photos
+
 ## For `jekyll-seo-tag`
 # https://github.com/jekyll/jekyll-seo-tag/blob/v2.6.1/docs/usage.md
 
@@ -39,4 +46,12 @@ remote_theme: jekyll/minima@296bf6b872b8450529bee1e48d0ca9be200a4be5
 # However, adding it on GitHub pages is complex: https://karas.io/blog/math-support-with-katex-on-github-pages/, https://github.com/KaTeX/KaTeX/issues/2262
 # One of the issues is that the github-pages gem overrides the kramdown math engine. (See https://github.com/github/pages-gem/pull/545 for more.)
 
-exclude: [README.md, functions, vendor/bundle]
+exclude: [README.md, Gemfile, Gemfile.lock, renovate.json, functions, scripts, vendor/bundle]
+# Jekyll skips files that start with an underscore. Cloudflare Pages reads response headers from this one.
+include: [_headers]
+
+# Writes /feed.xml, which every page links to. The theme uses this plugin without enabling it.
+plugins: [jekyll-feed]
+
+sass:
+  style: compressed

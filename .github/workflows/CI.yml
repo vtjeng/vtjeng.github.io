@@ -32,6 +32,16 @@ jobs:
         # renovate: datasource=npm depName=prettier
         run: npx --yes prettier@3.10.2 . --check
 
+  check-generated-images:
+    name: "Check Generated Images"
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      # pipx comes with the runner and, like uv, installs the dependencies that the script declares.
+      - name: "Check that every photo and thumbnail has up-to-date resized versions."
+        run: pipx run scripts/generate_images.py --check
+
   check-route-collisions:
     name: "Check Route Collisions"
     runs-on: ubuntu-latest

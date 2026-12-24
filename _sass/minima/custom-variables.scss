@@ -1,6 +1,6 @@
 // Fonts are served from assets/fonts and declared in custom-styles.scss.
-$base-font-family: "IBM Plex Sans", sans-serif;
-$heading-font-family: "Space Grotesk", sans-serif;
+$base-font-family: "IBM Plex Sans", "IBM Plex Sans Fallback", sans-serif;
+$heading-font-family: "Space Grotesk", "Space Grotesk Fallback", sans-serif;
 
 // The skin derives these colors before this file loads, so each one is set here rather than
 // derived from minima's $link-base-color. The forest green has a 6.4:1 contrast ratio on white.

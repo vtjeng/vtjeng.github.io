@@ -6,13 +6,7 @@
   <li>
     <!-- The title link carries keyboard and screen-reader navigation; the image repeats it for pointers. -->
     <a class="project-thumb" href="{{ project.url }}" tabindex="-1" aria-hidden="true">
-      <img
-        src="{{ project.image | relative_url }}"
-        alt="{{ project.image_alt | escape }}"
-        width="1200"
-        height="800"
-        loading="lazy"
-      />
+      {% include project-thumbnail.html project=project sizes="(min-width: 600px) 240px, 120px" %}
     </a>
     <div>
       <h2><a href="{{ project.url }}">{{ project.name }}</a></h2>

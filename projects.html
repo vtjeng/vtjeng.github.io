@@ -19,13 +19,7 @@ image: /assets/images/projects/social-card.jpg
   <li class="project-card{% if projects.size == 1 %} project-grid project-feature{% endif %}">
     <!-- The title or Docs/Code links carry keyboard and screen-reader navigation; the image repeats it for pointers. -->
     <a class="project-thumb" href="{{ project.url }}" tabindex="-1" aria-hidden="true">
-      <img
-        src="{{ project.image | relative_url }}"
-        alt="{{ project.image_alt }}"
-        width="1200"
-        height="800"
-        loading="lazy"
-      />
+      {% include project-thumbnail.html project=project sizes="(min-width: 600px) 370px, 92vw" %}
     </a>
     <div>
       <h3>
