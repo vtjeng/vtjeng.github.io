@@ -24,37 +24,7 @@ def webp(image):
     return output.getvalue()
 
 
-def chart(offset):
-    image = Image.new("RGB", cards.SIZE, "#f7f8f6")
-    image.paste("black", (250, 48, 470, 68))
-    image.paste("#efefef", (228, 311, 528, 313))
-    for rank, colour in enumerate(["blue", "orange", "green", "gold", "pink", "purple"]):
-        y = 140 + rank * 23 + offset
-        image.paste(colour, (228, y, 528, y + 4))
-        image.paste(colour, (564, y, 575, y + 4))
-    return image
-
-
 class SocialCards(unittest.TestCase):
-    def test_rankings_exception_is_specific_to_tennis_and_its_design(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "tennis.webp"
-            path.write_bytes(webp(chart(0)))
-            weekly = webp(chart(12))
-            self.assertEqual(cards.skip_reason(path, weekly), "Routine rankings update")
-            for part, box in [
-                ("title", (250, 48, 470, 68)),
-                ("legend", (564, 152, 575, 156)),
-                ("baseline", (228, 311, 528, 313)),
-                ("plot", (228, 120, 528, 310)),
-            ]:
-                with self.subTest(part=part):
-                    redesigned = chart(12)
-                    redesigned.paste("red", box)
-                    self.assertIsNone(cards.skip_reason(path, webp(redesigned)))
-            other = path.rename(path.with_name("other.webp"))
-            self.assertIsNone(cards.skip_reason(other, weekly))
-
     def test_noise_does_not_advance_the_hash_or_replace_the_image(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -75,7 +45,7 @@ class SocialCards(unittest.TestCase):
 
             # Even an isolated, small mark should count if it visibly changes a tile.
             noise.paste("black", (20, 20, 32, 32))
-            self.assertIsNone(cards.skip_reason(card, webp(noise)))
+            self.assertFalse(cards.negligible(card, webp(noise)))
 
     def test_discovery(self):
         self.assertEqual(cards.SocialImage().find(PAGE, META), PAGE + "card?a=1&b=2")
@@ -106,6 +76,7 @@ class SocialCards(unittest.TestCase):
                 f"  - {{card: a.webp, url: {PAGE}}}\n"
                 f"  - {{card: b.webp, url: {PAGE}broken}}\n"
                 f"  - {{card: custom.webp, url: {PAGE}custom}}\n"
+                f"  - {{card_url: {PAGE}og.png, url: {PAGE}}}\n"
             )
             (folder / "b.webp").write_bytes(b"original")
             data = io.BytesIO()

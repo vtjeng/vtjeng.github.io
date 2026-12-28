@@ -73,10 +73,10 @@ hashes in `_data/social_cards.json`. If the bytes change, it compares the candid
 published thumbnail at 240 × 126, both across the image and in small tiles. This filters out minor
 rendering differences while catching local changes such as a new logo.
 
-Tennis redraws its chart weekly. The workflow allows the lines, ticks, names and dates to change
-while checking the heading, caption, margins, chart baseline, amount of coloured ink in the plot and
-the six legend colours. This can miss design changes inside the moving parts, such as a new typeface
-for player names. Check the regions in `scripts/refresh_social_cards.py` after a redesign.
+The five sports trackers serve their own cards. Set `card_url` in `_data/projects.yml` to the
+image's HTTPS URL on the project host. Leave these cards out of `_data/social_cards.json`. Browsers
+fetch them directly, so a new image at the same URL appears once caches refresh. If the project
+moves its image, update `card_url` here too.
 
 Skipped changes leave both the thumbnail and its hash alone. Each run compares against the last
 accepted card so small changes can accumulate. To force an update, set the card's hash to an empty

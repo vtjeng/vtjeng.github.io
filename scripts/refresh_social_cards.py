@@ -12,7 +12,6 @@ import re
 import sys
 from html.parser import HTMLParser
 from http.client import HTTPException
-from itertools import groupby
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -91,67 +90,17 @@ def thumbnail(data):
         return out.getvalue()
 
 
-def negligible(diff):
-    # A whole-image average can hide a new word or logo. Also check the most changed tile.
-    tiles = diff.resize((20, 10), Image.Resampling.BOX)
-    return max(ImageStat.Stat(diff).rms) < 4 and max(upper for _, upper in tiles.getextrema()) < 12
-
-
-def tennis_legend(card):
-    # At 720 × 378, x=569 cuts through the six legend swatches. The points determine
-    # their vertical positions, so compare the colours in order, ignoring gaps.
-    def saturation(rgb):
-        return max(rgb) - min(rgb)
-
-    column = card.crop((569, 106, 570, 378)).get_flattened_data()
-    runs = groupby(column, lambda rgb: saturation(rgb) > 55)
-    return [max(run, key=saturation) for coloured, run in runs if coloured]
-
-
-def tennis_data_only(old, new, diff):
-    # Coordinates follow the chart in tennis-rankings-tracker/scripts/og_card.py.
-    # If its frame or legend no longer matches, propose the new card for review.
-    for card in (old, new):
-        baseline = card.crop((228, 311, 528, 313)).convert("L")
-        # The grey zero line is about 239 on a background of 248.
-        if not 234 <= ImageStat.Stat(baseline).mean[0] <= 243:
-            return False
-        # Six stepped lines cover about 11% of the plot. Flag empty or filled charts.
-        plot = card.crop((228, 120, 528, 312))
-        saturation = plot.convert("HSV").getchannel("S").histogram()
-        if not 0.06 <= sum(saturation[80:]) / (plot.width * plot.height) <= 0.18:
-            return False
-    before, after = tennis_legend(old), tennis_legend(new)
-    if len(before) != 6 or len(after) != 6:
-        return False
-    if any(abs(a - b) > 30 for left, right in zip(before, after) for a, b in zip(left, right)):
-        return False
-
-    # In the 240 × 126 comparison, ignore the plot and ticks, players and two dates.
-    # Keep the title, the central axis caption and all surrounding space.
-    fixed = diff.copy()
-    for box in (
-        (57, 36, 179, 107),  # plot and ticks
-        (181, 36, 240, 126),  # players
-        (73, 106, 98, 115),  # start date
-        (155, 106, 179, 115),  # end date
-    ):
-        fixed.paste(0, box)
-    return negligible(fixed)
-
-
-def skip_reason(path, candidate):
+def negligible(path, candidate):
     with Image.open(path) as previous, Image.open(io.BytesIO(candidate)) as current:
         if previous.size != SIZE:
-            return None
-        old, new = previous.convert("RGB"), current.convert("RGB")
-    # Compare at display scale to reduce sensitivity to codecs and antialiasing.
-    diff = ImageChops.difference(old.resize((240, 126)), new.resize((240, 126)))
-    if negligible(diff):
-        return "Negligible visual change"
-    if path.name == "tennis.webp" and tennis_data_only(old, new, diff):
-        return "Routine rankings update"
-    return None
+            return False
+        # Compare at display scale to reduce sensitivity to codecs and antialiasing.
+        old = previous.convert("RGB").resize((240, 126))
+        new = current.convert("RGB").resize((240, 126))
+    # A whole-image average can hide a new word or logo. Also check the most changed tile.
+    diff = ImageChops.difference(old, new)
+    tiles = diff.resize((20, 10), Image.Resampling.BOX)
+    return max(ImageStat.Stat(diff).rms) < 4 and max(upper for _, upper in tiles.getextrema()) < 12
 
 
 def refresh(root):
@@ -173,8 +122,8 @@ def refresh(root):
                 print(f"Unchanged {name}")
                 continue
             candidate = thumbnail(data)
-            if previous and path.is_file() and (reason := skip_reason(path, candidate)):
-                print(f"{reason}: {name}")
+            if previous and path.is_file() and negligible(path, candidate):
+                print(f"Negligible visual change: {name}")
                 continue
             changes[name] = candidate
             hashes[name] = digest

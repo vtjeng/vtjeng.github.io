@@ -78,6 +78,13 @@ def load_jobs():
         jobs.update((f"full_res/{photo['path']}", PHOTO) for photo in photos)
     for projects in yaml.safe_load((ROOT / "_data/projects.yml").read_text()).values():
         for project in projects:
+            if "card_url" in project:
+                # Remote cards are displayed at their original URL, never generated or uploaded.
+                card_url = urllib.parse.urlsplit(project["card_url"])
+                host = urllib.parse.urlsplit(project["url"]).netloc
+                if card_url.scheme != "https" or not host or card_url.netloc != host:
+                    sys.exit(f"_data/projects.yml: expected an HTTPS card on {host}: {project['card_url']}")
+                continue
             if "card" in project:
                 # These are already at the largest display size, served directly by Pages.
                 card = ROOT / "assets/images/projects/cards" / project["card"]
