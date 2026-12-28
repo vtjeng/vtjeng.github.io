@@ -37,8 +37,9 @@ introductions:
 >
   {{ title | escape }}
 </h2>
-{%- if page.introductions[title] %} {{ page.introductions[title] | markdownify }} {%- endif %} {%-
-assign odd = section[1].size | modulo: 2 %}
+{%- if page.introductions[title] %}
+<div class="project-intro">{{ page.introductions[title] | markdownify }}</div>
+{%- endif %} {%- assign odd = section[1].size | modulo: 2 %}
 <ul class="project-grid">
   {%- for project in section[1] %}
   <!-- A section with an odd number of projects opens with a full-width entry. The remaining cards form pairs. -->
