@@ -33,9 +33,11 @@ Experiments in taste:
     caption: >-
       Can you get well-designed visuals without using an image model?
     description: >-
-      Inspired by John Hartnup’s Poster Prompts, I wanted to see whether coding agents could design
-      visually pleasing posters redolent of a specific style without using an image model. Explore
-      the finished posters, or follow one from the first draft to the final version.
+      Inspired by John Hartnup’s [Poster
+      Prompts](https://john.hartnup.uk/2026/09/20/poster-prompts-v2.html), I wanted to see whether
+      coding agents could design visually pleasing posters redolent of a specific style without
+      using an image model. Explore the finished posters, or follow one from the first draft to the
+      final version.
 
   - name: Tiny Changi
     url: https://tiny-changi.vtjeng.com/

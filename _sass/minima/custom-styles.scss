@@ -69,14 +69,26 @@ h6,
   scroll-margin-top: $spacing-unit;
 
   a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
     color: inherit;
     text-decoration: underline 1px rgba($accent-color, 0.4);
     text-underline-offset: 0.2em;
+
+    svg {
+      flex: none;
+      opacity: 0;
+    }
 
     &:hover,
     &:focus-visible {
       color: $link-hover-color;
       text-decoration-color: currentColor;
+
+      svg {
+        opacity: 1;
+      }
     }
   }
 }
