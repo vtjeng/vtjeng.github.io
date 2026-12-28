@@ -33,7 +33,21 @@ introductions:
 {%- for section in site.data.projects %} {%- assign title = section[0] %} {%- assign section_id =
 title | slugify %}
 <h2 id="{{ section_id }}" class="project-section-title">
-  <a href="#{{ section_id }}">{{ title | escape }}</a>
+  <a href="#{{ section_id }}">
+    {{ title | escape }}
+    <svg
+      aria-hidden="true"
+      width="0.6em"
+      height="0.6em"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    >
+      <path d="M9 15l6-6M8 10l-3 3a4.24 4.24 0 0 0 6 6l3-3M16 14l3-3a4.24 4.24 0 0 0-6-6l-3 3" />
+    </svg>
+  </a>
 </h2>
 {%- if page.introductions[title] %}
 <div class="project-intro">{{ page.introductions[title] | markdownify }}</div>
