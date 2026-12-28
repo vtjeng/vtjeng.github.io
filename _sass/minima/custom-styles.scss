@@ -68,6 +68,10 @@ h6,
 // Space, rather than a rule, separates the project sections.
 .post-content .project-section-break {
   margin-top: $spacing-unit * 1.5;
+
+  @media screen and (min-width: $on-medium) {
+    margin-top: $spacing-unit * 2;
+  }
 }
 
 .project-grid {
