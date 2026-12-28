@@ -65,9 +65,28 @@ h6,
   font-size: 85%;
 }
 
-// Space, rather than a rule, separates the project sections.
-.post-content .project-section-break {
+.project-section-title {
+  scroll-margin-top: $spacing-unit;
+
+  a {
+    color: inherit;
+    text-decoration: underline 1px rgba($accent-color, 0.4);
+    text-underline-offset: 0.2em;
+
+    &:hover,
+    &:focus-visible {
+      color: $link-hover-color;
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.project-grid + .project-section-title {
   margin-top: $spacing-unit * 1.5;
+
+  @media screen and (min-width: $on-medium) {
+    margin-top: $spacing-unit * 2;
+  }
 }
 
 .project-grid {
@@ -80,6 +99,12 @@ h6,
   gap: $spacing-unit;
 }
 
+.project-intro {
+  border-left: 2px solid rgba($accent-color, 0.32);
+  padding-left: clamp(12px, 3vw, 18px);
+  margin-bottom: $spacing-unit;
+}
+
 // `border-box` keeps the 1px border inside the grid track, which `width: 100%` fills exactly.
 .project-thumb img {
   display: block;
@@ -90,17 +115,18 @@ h6,
   border-radius: 4px;
 }
 
-// A single project fills its section and reuses the grid for image and description columns.
+// Align titles where wide cards and 3:2 thumbnails share a row. Never crop the artwork.
+.project-grid .project-thumb img {
+  aspect-ratio: 40 / 21;
+  object-fit: contain;
+}
+
+// Full-width entries reuse the grid for image and description columns.
 .project-feature {
   grid-column: 1 / -1;
 }
 
-// Featured project titles line up with the top of their thumbnails.
-.post-content .project-feature h3 {
-  margin-top: 0;
-}
-
-.project-card {
+.post-content .project-card {
   h3 {
     margin-top: $spacing-unit * 0.5;
     margin-bottom: $spacing-unit * 0.25;
@@ -118,6 +144,11 @@ h6,
   p:last-child {
     margin-bottom: 0;
   }
+}
+
+// Featured project titles line up with the top of their thumbnails.
+.post-content .project-feature h3 {
+  margin-top: 0;
 }
 
 // The homepage photo sits beside the intro. The text needs about 300px for a readable line, so

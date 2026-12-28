@@ -1,21 +1,17 @@
-# Projects listed on /projects/, in the order shown. Descriptions are Markdown. Thumbnails are 3:2
-# (1200x800) WebP files in assets/images/projects/. After adding or replacing one, run
-# `uv run scripts/generate_images.py`, which writes the smaller versions that pages show.
-#
-# The AP Poll, Tennis Rankings and Chess Ratings trackers draw their own thumbnails to dist/thumbnail.png
-# (see the link card row of each repository's README). Convert one with Pillow:
-#   python3 -c 'from PIL import Image; Image.open("thumbnail.png").save("NAME.webp", quality=85, method=6)'
-#
-# The homepage lists, in the same order, each project that has a `highlight`: a one-line summary
-# shown under its thumbnail. Its grid has three columns, so give exactly three projects a highlight.
+# Sections and entries appear in this order on /projects/. The three featured entries
+# also appear on the homepage, which uses their captions.
+# Use a 720 × 378 WebP in assets/images/projects/cards/ for a ready-to-display card.
+# For a 1200 × 800 original, use image and run uv run scripts/generate_images.py.
 
-research:
+Research software:
   - name: MIPVerify.jl
     url: /MIPVerify.jl/
     image: /assets/images/projects/mipverify.webp
-    image_alt:
+    image_alt: >-
       A handwritten 7, and the same image with six pixels changed, which the network classifies as
       9.
+    caption: >-
+      A Julia package for verifying neural networks.
     description: >-
       I wrote this Julia package for my [research on verifying neural
       networks](/#evaluating-robustness-of-neural-networks-with-mixed-integer-programming). For a
@@ -27,83 +23,100 @@ research:
       - label: Code
         url: https://github.com/vtjeng/MIPVerify.jl
 
-tools:
+Experiments in taste:
+  - name: Working Proof
+    url: https://working-proof.vtjeng.com/
+    card: working-proof.webp
+    image_alt: >-
+      Three posters for Carver & The Flood in Art Nouveau, Swiss and punk styles.
+    featured: true
+    caption: >-
+      Can you get well-designed visuals without using an image model?
+    description: >-
+      Inspired by John Hartnup’s Poster Prompts, I wanted to see whether coding agents could design
+      visually pleasing posters redolent of a specific style without using an image model. Explore
+      the finished posters, or follow one from the first draft to the final version.
+
+  - name: Tiny Changi
+    url: https://tiny-changi.vtjeng.com/
+    card: tiny-changi.webp
+    image_alt: >-
+      A tiled mural of an airliner above the control tower and Jewel at Changi Airport.
+    featured: true
+    caption: >-
+      Explore a miniature model of Changi Airport, complete with live data.
+    description: >-
+      Inspired by Eliot Hertenstein's [tinysfo.com](https://tinysfo.com/), I wanted to create the
+      highest-fidelity model of Changi Airport and the surrounding neighbourhood I could. You can
+      follow a flight on final approach, tag alongside a bus as it wends its way to the hawker
+      centre at Changi Village, or see a bumboat head out to Pulau Ubin. I hope you'll have as much
+      fun discovering the details of the model as I did adding them!
+
+  - name: An Atlas of Monuments
+    url: https://monumental.vtjeng.com/
+    card: monumental.webp
+    image_alt: >-
+      Three illustrated map details from the India, Indonesia and Japan volumes of An Atlas of
+      Monuments.
+    caption: >-
+      Cartography reimagined for the digital age
+    description: >-
+      My friend Alap had been putting together maps of historic monuments in different parts of the
+      world, and I wanted to restyle the maps in a way that immediately communicated their subject.
+      The result of those experiments is this project, which draws from the visual language of
+      archival cartography while adapting it for a digital medium.
+
+  - name: City Guides
+    url: https://city-guides.vtjeng.com/
+    card: city-guides.webp
+    image_alt: >-
+      An aeroplane flies over a skyline with the Golden Gate Bridge, Eiffel Tower, a pagoda and
+      Sydney Opera House.
+    caption: >-
+      A hundred things to do in twenty-one different cities, ranked and mapped by AI.
+    description: >-
+      This project was inspired by my friend Alap, who loves exploring how to elicit good
+      recommendations from agents. If your city is on the list, let me know whether it reads more
+      like something written by a discerning local, or something a foreigner who has never set foot
+      in your city cobbled together from basic guides on the internet!
+
+Coding with agents:
   - name: Session Atlas
     url: https://github.com/vtjeng/session-atlas
     image: /assets/images/projects/session-atlas.webp
-    image_alt: Session Atlas's daily activity bar chart, illustrated with synthetic data.
-    highlight: A local timeline of my Claude Code and Codex sessions.
+    image_alt: >-
+      Session Atlas's daily activity bar chart, illustrated with synthetic data.
+    caption: >-
+      A local timeline of my Claude Code and Codex sessions.
     description: >-
       I built Session Atlas to understand how I use my AI coding tools. It brings my Claude Code and
-      Codex sessions into one timeline, puts my inputs center stage, and lets me revisit agent
+      Codex sessions into one timeline, puts my inputs centre stage, and lets me revisit agent
       responses. It also shows fun statistics regarding my usage (including estimated cost at API
       list prices). Best of all, everything runs locally.
 
-fun:
-  - name: Hay Day Tileplacer
-    url: https://hay-day-tileplacer.vtjeng.com/
-    image: /assets/images/projects/hay-day-tileplacer.webp
-    image_alt: Hay Day canal tiles laid out to spell "hi".
+Data explorations:
+  - name: Paired Races
+    url: https://paired-races.vtjeng.com/
+    card: paired-races.webp
+    image_alt: >-
+      New Hampshire Democratic two-party vote shares of 47.8 per cent for governor and 57 per cent
+      for Senate.
+    caption: >-
+      Is this political candidate a "good" candidate for this race?
     description: >-
-      I made this as a gift for my mum, who enjoys playing [Hay Day](https://hayday.com/) and has a
-      lot of fun planning decorations for her farm. It previews how the game's decorative tiles
-      connect, allowing her to try out a layout before building it.
-
-  - name: SF Sunset Watch
-    url: https://sunset.vtjeng.com/
-    image: /assets/images/projects/sf-sunset-watch.webp
-    image_alt: Alcatraz under a pink sky at sunset, with the moon rising over the East Bay hills.
-    highlight: Live sky cameras and an AI forecast of tonight's sunset.
-    description: >-
-      I love photographing San Francisco's sunsets, but nothing is worse than clearing an evening
-      only to watch the sun vanish behind a layer of low cloud. After one such evening at Grandview
-      Park (go if you haven't been!), I built a page that shows the sky from several cameras and
-      predicts how beautiful each evening's sunset will be. (*Yes, the predictions come from AI.*)
-      You can compare past predictions with photos of the actual sunsets to see how good they were.
-
-  - name: AP Poll Tracker
-    url: https://ap-poll.vtjeng.com/
-    image: /assets/images/projects/ap-poll.webp
-    image_alt: Step chart of six teams' AP Top 25 ranks through the 2025 season.
-    description: >-
-      I have complicated feelings about college football, from [athlete
-      health](https://www.espn.com/college-football/story/_/id/24342005/maryland-terrapins-football-culture-toxic-coach-dj-durkin)
-      and [CTE](https://www.nytimes.com/interactive/2023/11/16/us/cte-youth-football.html) to [the
-      upheaval of the transfer portal and NIL](https://www.youtube.com/watch?v=ym2sWsCWShc). Still,
-      every fall I look forward to Sundays at 11am PT, when the AP Poll reshuffles after the
-      previous day's chaos. This chart of every poll since 1989 reminded me how dominant Georgia was
-      in 2022, how disrespected Arizona State was in 2024, and how rare Clemson's 2025 collapse was.
-
-  - name: Championship Saturday
-    url: https://title-paths.vtjeng.com/
-    image: /assets/images/projects/title-paths.webp
-    image_alt: Tennessee's branching paths to the SEC championship game.
-    highlight: Every path to the conference championship games in Rivalry Week 2026.
-    description: >-
-      Rivalry Week is one of my favorite weeks in college football, especially when conference
-      championship spots are still up for grabs (e.g., six teams in 2026 for the Big Ten) or arcane
-      tiebreaker rules lead to unexpected outcomes (hello, [7-5 Duke in the 2025 ACC Championship
-      Game!](https://www.nytimes.com/athletic/7447171/2026/07/15/acc-championship-game-tiebreaker-policy/)).
-      In preparation for Rivalry Week 2026, I built this interactive visualization, inspired by [the
-      Upshot](https://www.nytimes.com/interactive/2023/01/07/upshot/nfl-playoff-picture-week-18.html),
-      to untangle the scenarios. Explore why Ohio State needed Wisconsin to beat Minnesota, or how
-      Texas could miss the championship game even with a win!
-
-  - name: Teleport Challenge Leaderboard
-    url: https://tc-leaderboard.vtjeng.com/
-    image: /assets/images/projects/tc-leaderboard.webp
-    image_alt: Step chart of each team's points over the past month.
-    description: >-
-      I'm taking part in the [Teleport Coding Challenge](https://mazesofmenace.ai/), a contest to
-      port NetHack (all 442,901 lines of C and Lua!) to JavaScript using coding agents. This
-      leaderboard charts every team's score over time, so I can compare my progress with other
-      participants' (many of whom I have plenty to learn from). For a while, I watched it like a
-      hawk.
+      News coverage during elections often suggests that certain candidates would lose votes
+      relative to a generic candidate from the same party. By comparing two races held in the same
+      place for the 2026 midterms, I wanted to (1) understand whether we could isolate the impact of
+      demographic attributes on vote share and (2) identify candidates who were outliers (e.g., Phil
+      Scott in Vermont) after correcting for demographic attributes.
 
   - name: Western States 100
     url: https://western-states.vtjeng.com/
     image: /assets/images/projects/western-states.webp
-    image_alt: Scatter plot of each year's ten fastest women's and men's finish times since 1974.
+    image_alt: >-
+      Scatter plot of each year's ten fastest women's and men's finish times since 1974.
+    caption: >-
+      How fast was the 2026 race exactly?
     description: >-
       The 2026 Western States 100 was one of the fastest on record: both course records fell (four
       men beat the previous men's record!), and the tenth woman's time ranks 16th among women's
@@ -111,10 +124,30 @@ fun:
       size of the leap at the top of the field. Then, I had fun digging into the stories of some of
       the other finishers.
 
+Sports trackers:
+  - name: AP Poll Tracker
+    url: https://ap-poll.vtjeng.com/
+    card: ap-poll.webp
+    image_alt: >-
+      Six college football teams move through the 2025 AP poll.
+    caption: >-
+      Every AP Top 25 ranking for college football since 1989.
+    description: >-
+      I have complicated feelings about college football, from [athlete
+      health](https://www.espn.com/college-football/story/_/id/24342005/maryland-terrapins-football-culture-toxic-coach-dj-durkin)
+      and [CTE](https://www.nytimes.com/interactive/2023/11/16/us/cte-youth-football.html) to [the
+      upheaval of the transfer portal and NIL](https://www.youtube.com/watch?v=ym2sWsCWShc). Still,
+      every autumn I look forward to Sundays at 11am PT, when the AP Poll reshuffles after the
+      previous day's chaos. This chart of every poll since 1989 reminded me how dominant Georgia was
+      in 2022, how disrespected Arizona State was in 2024, and how rare Clemson's 2025 collapse was.
+
   - name: Tennis Rankings Tracker
     url: https://tennis.vtjeng.com/
-    image: /assets/images/projects/tennis-rankings.webp
-    image_alt: Step chart of the WTA's top six players' ranking points over the past year.
+    card: tennis.webp
+    image_alt: >-
+      Ranking points for six players on the WTA tour.
+    caption: >-
+      Follow player rankings on the ATP and WTA over the years.
     description: >-
       This chart plots the top 150 of every weekly ATP list since 1973 and every WTA list since
       1984. Did I build it to see how dominant men's tennis's Big Three were in their prime? To
@@ -125,13 +158,127 @@ fun:
 
   - name: Chess Ratings Tracker
     url: https://chess.vtjeng.com/
-    image: /assets/images/projects/chess-ratings.webp
-    image_alt:
-      The position after Kasparov's 24. Rxd4 against Topalov at Wijk aan Zee in 1999, beside a chart
-      of both players' ratings.
+    card: chess.webp
+    image_alt: >-
+      Kasparov and Topalov’s 1999 game alongside their ratings and moves.
+    caption: >-
+      What does it take to break into the top 100 in chess?
     description: >-
       A shameless copy of the [Tennis Rankings Tracker](https://tennis.vtjeng.com/), this time
       charting the top 100 on every FIDE rating list since 1971. Even though I built it purely for
       fun, I did end up learning a bunch about chess ratings: for example, after a seemingly
       inexorable rise from the 1980s to the 2010s, the rating it takes to make the top 100 on both
       the Open and Women lists has been slipping since 2022.
+
+  - name: Championship Saturday
+    url: https://title-paths.vtjeng.com/
+    card: title-paths.webp
+    image_alt: >-
+      A tree of outcomes leading to first, second, a tiebreaker or elimination.
+    caption: >-
+      Every path to the conference championship games in Rivalry Week 2026.
+    description: >-
+      Rivalry Week is one of my favourite weeks in college football, especially when conference
+      championship spots are still up for grabs (e.g., six teams in 2026 for the Big Ten) or arcane
+      tiebreaker rules lead to unexpected outcomes (hello, [7-5 Duke in the 2025 ACC Championship
+      Game!](https://www.nytimes.com/athletic/7447171/2026/07/15/acc-championship-game-tiebreaker-policy/)).
+      In preparation for Rivalry Week 2026, I built this interactive visualisation, inspired by [the
+      Upshot](https://www.nytimes.com/interactive/2023/01/07/upshot/nfl-playoff-picture-week-18.html),
+      to untangle the scenarios. Explore why Ohio State needed Wisconsin to beat Minnesota, or how
+      Texas could miss the championship game even with a win!
+
+  - name: F1 Standings
+    url: https://f1-standings.vtjeng.com/
+    card: f1-standings.webp
+    image_alt: >-
+      A proposed race finish next to the resulting championship table.
+    caption: >-
+      "I feel the need -- the need for a dashboard to track my favourite driver."
+    description: >-
+      I was exploring how the last F1 race of the 2026 season (in Abu Dhabi) would affect the
+      overall standings. This was a particularly fun one because 3rd through 6th were all up for
+      grabs: Leclerc could mathematically get up to 4th, while Russell could go all the way down to
+      5th! We'll update this site when the season restarts next year...
+
+Games:
+  - name: Kopi Break
+    url: https://kopibreak.vtjeng.com/
+    card: kopibreak.webp
+    image_alt: >-
+      An illustrated cup of kopi on a saucer between two decorative tile borders.
+    featured: true
+    caption: >-
+      Small games to go with your coffee
+    description: >-
+      While I was back for the holidays, my mum asked how much effort I thought it would take for
+      the developer of a game to make a few small changes she thought would improve gameplay. I'm
+      not sure, but it was fairly easy to make the exact game she wanted from scratch. I hope you
+      enjoy that game ("[The Sorting Room](https://kopibreak.vtjeng.com/sorting-room/)") and, in
+      time, a few others at this cosy portal for bite-sized games.
+
+  - name: Inkpips
+    url: https://inkpips.vtjeng.com/
+    card: inkpips.webp
+    image_alt: >-
+      Puddle, a piglet and two tiles spelling pig and let.
+    caption: >-
+      A read-aloud game for children learning to put syllables together.
+    description: >-
+      When my sister and I were little, my mum created a set of cards with printed syllables that we
+      used to learn to identify and read longer words. Over Christmas 2026, Mum and I collaborated
+      to create an updated digital version of it for my nephews, complete with charming animations,
+      a cute mascot, and background music. As a nod to my heritage, you can choose a Singaporean
+      voice in addition to the more standard British and American English voices.
+
+Miscellany:
+  - name: SF Sunset Watch
+    url: https://sunset.vtjeng.com/
+    card: sunset.webp
+    image_alt: >-
+      A sequence of San Francisco sky camera views as the light fades.
+    caption: >-
+      Will tonight’s sunset be worth the trip to Grandview Park?
+    description: >-
+      I love photographing San Francisco's sunsets, but nothing is worse than clearing an evening
+      only to watch the sun vanish behind a layer of low cloud. After one such evening at Grandview
+      Park (go if you haven't been!), I built a page that shows the sky from several cameras and
+      predicts how beautiful each evening's sunset will be. (*Yes, the predictions come from AI.*)
+      You can compare past predictions with photos of the actual sunsets to see how good they were.
+
+  - name: Teleport Challenge Leaderboard
+    url: https://tc-leaderboard.vtjeng.com/
+    image: /assets/images/projects/tc-leaderboard.webp
+    image_alt: >-
+      Step chart of each team's points over the past month.
+    caption: >-
+      How close did each team get to reproducing NetHack in JavaScript?
+    description: >-
+      In the second half of 2026, I took part in the [Teleport Coding
+      Challenge](https://mazesofmenace.ai/), a contest to port NetHack (all 442,901 lines of C and
+      Lua!) to JavaScript using coding agents. This leaderboard charts every team's score over time,
+      so I could compare my progress with other participants' (many of whom I have plenty to learn
+      from) across both phases of the contest. For a while, I watched it like a hawk.
+
+Hay Day:
+  - name: Hay Day Tileplacer
+    url: https://hay-day-tileplacer.vtjeng.com/
+    card: hay-day-tileplacer.webp
+    image_alt: >-
+      Isometric canal tiles laid out to spell hi.
+    description: >-
+      This was a small project made as a gift for my mum. It previews how the game's decorative
+      tiles connect, and showcases how tiles join up at corners and crossings.
+
+  - name: Hay Presto!
+    url: https://haypresto.vtjeng.com/
+    card: haypresto.webp
+    image_alt: >-
+      A basket of produce between a red barn and a windmill.
+    caption: >-
+      What can I make with the supplies I have?
+    description: >-
+      Hay Day is at once a cute farm simulator and a complex game of multi-metric optimisation.
+      Since building a linear programming solver to determine optimal gameplay ended up being too
+      difficult (we couldn't figure out how to trade off the many metrics under consideration!), I
+      made the next best thing for my mum: a tool enabling you to search for what you can produce
+      next.

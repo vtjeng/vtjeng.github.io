@@ -1,5 +1,12 @@
-{%- comment %} scripts/generate_images.py writes the 480px and 720px versions. {% endcomment %} {%-
-assign source = include.project.image | remove_first: "/" %} {%- assign files =
+{% if include.project.card %}
+<img
+  src="/assets/images/projects/cards/{{ include.project.card }}"
+  alt="{{ include.project.image_alt | escape }}"
+  width="720"
+  height="378"
+  loading="lazy"
+/>
+{% else %} {%- assign source = include.project.image | remove_first: "/" %} {%- assign files =
 site.data.generated_images[source].files %}
 <img
   src="{{ include.project.image }}"
@@ -10,3 +17,4 @@ site.data.generated_images[source].files %}
   height="800"
   loading="lazy"
 />
+{% endif %}

@@ -1,43 +1,4 @@
 {
-  "assets/images/projects/ap-poll.webp": {
-    "md5": "k8ys9I+MRYEU1XbLXBhIlQ==",
-    "settings": {
-      "small": "within 480x480 q85",
-      "large": "within 720x720 q85"
-    },
-    "files": {
-      "small": "generated/ap-poll-small-77adbaa76c33679f.webp",
-      "large": "generated/ap-poll-large-08200ac00ba45faa.webp"
-    },
-    "width": 720,
-    "height": 480
-  },
-  "assets/images/projects/chess-ratings.webp": {
-    "md5": "FM2Jt7SQyN5E5rFKxAooxg==",
-    "settings": {
-      "small": "within 480x480 q85",
-      "large": "within 720x720 q85"
-    },
-    "files": {
-      "small": "generated/chess-ratings-small-5ae781016107f307.webp",
-      "large": "generated/chess-ratings-large-00649b0f19c60373.webp"
-    },
-    "width": 720,
-    "height": 480
-  },
-  "assets/images/projects/hay-day-tileplacer.webp": {
-    "md5": "P7/b5eQfgGgf6R8PxrBbvA==",
-    "settings": {
-      "small": "within 480x480 q85",
-      "large": "within 720x720 q85"
-    },
-    "files": {
-      "small": "generated/hay-day-tileplacer-small-363269ae19bb8f01.webp",
-      "large": "generated/hay-day-tileplacer-large-b1320dcd62743a6a.webp"
-    },
-    "width": 720,
-    "height": 480
-  },
   "assets/images/projects/mipverify.webp": {
     "md5": "nJSEiGlDkDHGD2L83W5PaA==",
     "settings": {
@@ -64,19 +25,6 @@
     "width": 720,
     "height": 480
   },
-  "assets/images/projects/sf-sunset-watch.webp": {
-    "md5": "G060V7/c/0KlLIwVc8mzkg==",
-    "settings": {
-      "small": "within 480x480 q85",
-      "large": "within 720x720 q85"
-    },
-    "files": {
-      "small": "generated/sf-sunset-watch-small-b19e5a02eab8c70b.webp",
-      "large": "generated/sf-sunset-watch-large-6a128107ca2029dd.webp"
-    },
-    "width": 720,
-    "height": 480
-  },
   "assets/images/projects/tc-leaderboard.webp": {
     "md5": "Nja1b3jWAThCPl8NHfbKoQ==",
     "settings": {
@@ -86,32 +34,6 @@
     "files": {
       "small": "generated/tc-leaderboard-small-5cd50c2ab1d08ed0.webp",
       "large": "generated/tc-leaderboard-large-49901f820c36e33c.webp"
-    },
-    "width": 720,
-    "height": 480
-  },
-  "assets/images/projects/tennis-rankings.webp": {
-    "md5": "uMeM5kCM0IXA0eo68B+7rQ==",
-    "settings": {
-      "small": "within 480x480 q85",
-      "large": "within 720x720 q85"
-    },
-    "files": {
-      "small": "generated/tennis-rankings-small-d73545df14fd642e.webp",
-      "large": "generated/tennis-rankings-large-9c9bcc0e97951275.webp"
-    },
-    "width": 720,
-    "height": 480
-  },
-  "assets/images/projects/title-paths.webp": {
-    "md5": "6Idend4eRCZ+NQtda8qHAw==",
-    "settings": {
-      "small": "within 480x480 q85",
-      "large": "within 720x720 q85"
-    },
-    "files": {
-      "small": "generated/title-paths-small-53bd7fcb46e15ffd.webp",
-      "large": "generated/title-paths-large-eb674aee9ebbd373.webp"
     },
     "width": 720,
     "height": 480

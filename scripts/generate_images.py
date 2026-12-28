@@ -78,6 +78,14 @@ def load_jobs():
         jobs.update((f"full_res/{photo['path']}", PHOTO) for photo in photos)
     for projects in yaml.safe_load((ROOT / "_data/projects.yml").read_text()).values():
         for project in projects:
+            if "card" in project:
+                # These are already at the largest display size, served directly by Pages.
+                card = ROOT / "assets/images/projects/cards" / project["card"]
+                with Image.open(card) as image:
+                    if image.format != "WEBP" or image.size != (720, 378):
+                        sys.exit(f"{card}: expected a 720 × 378 WebP")
+                    image.load()
+                continue
             if not project["image"].startswith("/"):
                 sys.exit(f"_data/projects.yml: start the image path with a slash: {project['image']}")
             jobs[project["image"].removeprefix("/")] = PROJECT
