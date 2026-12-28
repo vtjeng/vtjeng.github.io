@@ -55,8 +55,10 @@ To add a photo to the gallery:
    uv run scripts/generate_images.py
    ```
 
-Run the script after adding or replacing a project thumbnail, too. It skips images that are already
-up to date, and CI fails if any are not.
+For a project with a 1200 × 800 original, set `image` in `_data/projects.yml` and run the script
+after adding or replacing it. For a wide social card, put the finished 720 × 378 WebP in
+`assets/images/projects/cards/` and set `card` to its filename. Pages serves these smaller files
+directly. CI checks their dimensions and format along with the generated images.
 
 The live site and all previews share the bucket, but generating images cannot affect the live site.
 Each generated file has a hash of its contents in its name and is never overwritten, and pages use

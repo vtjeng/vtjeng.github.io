@@ -2,32 +2,63 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Research software, tools, and side projects I've built for fun.
+description:
+  Research software, experiments in taste, sports trackers, games, and tools I built for my family.
 # Link previews show a 2x2 collage of four project thumbnails, cropped to the 1.91:1 preview shape.
 image: /assets/images/projects/social-card.jpg
+introductions:
+  Experiments in taste: >-
+    How can you get agents to do good work in areas where "good" seems to be a matter of taste? Each
+    of these projects explores that question in a different domain; for all of them, I ended up
+    discovering that the limiting factor was me. Invariably, I did not clearly communicate what I
+    actually wanted when starting the project; often, I spent time discovering my intent along the
+    way as the agent didn't do "what I wanted". At the same time, I found myself regularly
+    rediscovering principles that had been clearly elucidated by academics in the field -- so much
+    so that I now deliberately set aside time to chat about a literature review with the
+    implementing agent.
+
+
+    I hope you find these artifacts a delight to explore. But, more importantly, I hope you find the
+    aspects of my workflow I've shared helpful for your future work.
+  Hay Day: >-
+    One of the things that I really appreciate about programming with agents is the ability to
+    translate an idea into an initial prototype in the blink of an eye. My mum is a huge fan of the
+    game [Hay Day](https://hayday.com/), and is always brimming with ideas for tools to optimize her
+    gameplay. (That's where my love of spreadsheets comes from!) It's been really nice to be able to
+    take her ideas and convert them into something delightful for the both of us.
 ---
 
-<!-- Entries live in _data/projects.yml. -->
-{%- for section in site.data.projects %} {%- assign key = section[0] %}
-<h2 class="{% unless forloop.first %}project-section-break{% endunless %}">
-  {%- if key == "research" %}Research software{%- else %}{{ key | capitalize }}{%- endif %}
+{%- for section in site.data.projects %} {%- assign title = section[0] %}
+<h2
+  id="{{ title | slugify }}"
+  class="{% unless forloop.first %}project-section-break{% endunless %}"
+>
+  {{ title | escape }}
 </h2>
-{%- assign projects = section[1] %}
+{%- if page.introductions[title] %} {{ page.introductions[title] | markdownify }} {%- endif %} {%-
+assign groups = section[1] | group_by: "subsection" %} {%- for group in groups %} {%- if
+group.items.first.subsection %}
+<h3>{{ group.name | escape }}</h3>
+{%- endif %} {%- assign odd = group.items.size | modulo: 2 %}
 <ul class="project-grid">
-  {%- for project in projects %}
-  <!-- A single project spans the section and places its description beside the thumbnail. -->
-  <li class="project-card{% if projects.size == 1 %} project-grid project-feature{% endif %}">
-    <!-- The title or Docs/Code links carry keyboard and screen-reader navigation; the image repeats it for pointers. -->
+  {%- for project in group.items %}
+  <!-- An odd group opens with a full-width entry. The remaining cards form pairs. -->
+  <li
+    class="project-card{% if forloop.first and odd == 1 %} project-grid project-feature{% endif %}"
+  >
     <a class="project-thumb" href="{{ project.url }}" tabindex="-1" aria-hidden="true">
       {% include project-thumbnail.html project=project sizes="(min-width: 600px) 370px, 92vw" %}
     </a>
     <div>
+      {%- unless project.subsection %}
       <h3>
-        {%- if project.links %}{{ project.name }}{%- else %}
-        <a href="{{ project.url }}">{{ project.name }}</a>
+        {%- if project.links %}{{ project.name | escape }}{%- else %}
+        <a href="{{ project.url }}">{{ project.name | escape }}</a>
         {%- endif %}
       </h3>
-      {{ project.description | markdownify }} {%- if project.links %}
+      {%- else %}
+      <h4><a href="{{ project.url }}">{{ project.name | escape }}</a></h4>
+      {%- endunless %} {{ project.description | markdownify }} {%- if project.links %}
       <p class="byline-links">
         {%- for link in project.links %}
         <a href="{{ link.url }}">[{{ link.label }}]</a>
@@ -38,4 +69,4 @@ image: /assets/images/projects/social-card.jpg
   </li>
   {%- endfor %}
 </ul>
-{%- endfor %}
+{%- endfor %} {%- endfor %}

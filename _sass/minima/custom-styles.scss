@@ -90,24 +90,37 @@ h6,
   border-radius: 4px;
 }
 
-// A single project fills its section and reuses the grid for image and description columns.
+// Align titles where wide cards and 3:2 thumbnails share a row. Never crop the artwork.
+.project-grid .project-thumb img {
+  aspect-ratio: 40 / 21;
+  object-fit: contain;
+}
+
+.project-grid + h3 {
+  margin-top: $spacing-unit;
+}
+
+// Full-width entries reuse the grid for image and description columns.
 .project-feature {
   grid-column: 1 / -1;
 }
 
 // Featured project titles line up with the top of their thumbnails.
-.post-content .project-feature h3 {
+.post-content .project-feature h3,
+.post-content .project-feature h4 {
   margin-top: 0;
 }
 
 .project-card {
-  h3 {
+  h3,
+  h4 {
     margin-top: $spacing-unit * 0.5;
     margin-bottom: $spacing-unit * 0.25;
   }
 
   // Titles match the other headings; each thumbnail already signals the link.
-  h3 a {
+  h3 a,
+  h4 a {
     color: inherit;
 
     &:hover {

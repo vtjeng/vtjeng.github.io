@@ -1,7 +1,7 @@
-<!-- Lists each project in _data/projects.yml that has a `highlight`, in the order of /projects/. -->
+<!-- Lists each project in _data/projects.yml that is featured, in the order of /projects/. -->
 <p><a href="/projects/">See all projects →</a></p>
 <ul class="highlights">
-  {%- for section in site.data.projects %} {%- for project in section[1] %} {%- if project.highlight
+  {%- for section in site.data.projects %} {%- for project in section[1] %} {%- if project.featured
   %}
   <li>
     <!-- The title link carries keyboard and screen-reader navigation; the image repeats it for pointers. -->
@@ -10,7 +10,7 @@
     </a>
     <div>
       <h2><a href="{{ project.url }}">{{ project.name }}</a></h2>
-      <p>{{ project.highlight | escape }}</p>
+      <p>{{ project.caption | escape }}</p>
     </div>
   </li>
   {%- endif %} {%- endfor %} {%- endfor %}
