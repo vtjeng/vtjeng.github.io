@@ -47,9 +47,9 @@ Experiments in taste:
       Explore a miniature model of Changi Airport, complete with live data.
     description: >-
       Inspired by Eliot Hertenstein's [tinysfo.com](https://tinysfo.com/), I wanted to create the
-      highest-fidelity model of Changi Airport and the surrounding neighborhood I could. You can
+      highest-fidelity model of Changi Airport and the surrounding neighbourhood I could. You can
       follow a flight on final approach, tag alongside a bus as it wends its way to the hawker
-      center at Changi Village, or see a bumboat head out to Pulau Ubin. I hope you'll have as much
+      centre at Changi Village, or see a bumboat head out to Pulau Ubin. I hope you'll have as much
       fun discovering the details of the model as I did adding them!
 
   - name: An Atlas of Monuments
@@ -70,7 +70,7 @@ Experiments in taste:
     url: https://city-guides.vtjeng.com/
     card: city-guides.webp
     image_alt: >-
-      An airplane flies over a skyline with the Golden Gate Bridge, Eiffel Tower, a pagoda and
+      An aeroplane flies over a skyline with the Golden Gate Bridge, Eiffel Tower, a pagoda and
       Sydney Opera House.
     caption: >-
       A hundred things to do in twenty-one different cities, ranked and mapped by AI.
@@ -90,7 +90,7 @@ Coding with agents:
       A local timeline of my Claude Code and Codex sessions.
     description: >-
       I built Session Atlas to understand how I use my AI coding tools. It brings my Claude Code and
-      Codex sessions into one timeline, puts my inputs center stage, and lets me revisit agent
+      Codex sessions into one timeline, puts my inputs centre stage, and lets me revisit agent
       responses. It also shows fun statistics regarding my usage (including estimated cost at API
       list prices). Best of all, everything runs locally.
 
@@ -99,8 +99,8 @@ Data explorations:
     url: https://paired-races.vtjeng.com/
     card: paired-races.webp
     image_alt: >-
-      New Hampshire Democratic two-party vote shares of 47.8 percent for governor and 57 percent for
-      Senate.
+      New Hampshire Democratic two-party vote shares of 47.8 per cent for governor and 57 per cent
+      for Senate.
     caption: >-
       Is this political candidate a "good" candidate for this race?
     description: >-
@@ -137,7 +137,7 @@ Sports trackers:
       health](https://www.espn.com/college-football/story/_/id/24342005/maryland-terrapins-football-culture-toxic-coach-dj-durkin)
       and [CTE](https://www.nytimes.com/interactive/2023/11/16/us/cte-youth-football.html) to [the
       upheaval of the transfer portal and NIL](https://www.youtube.com/watch?v=ym2sWsCWShc). Still,
-      every fall I look forward to Sundays at 11am PT, when the AP Poll reshuffles after the
+      every autumn I look forward to Sundays at 11am PT, when the AP Poll reshuffles after the
       previous day's chaos. This chart of every poll since 1989 reminded me how dominant Georgia was
       in 2022, how disrespected Arizona State was in 2024, and how rare Clemson's 2025 collapse was.
 
@@ -178,11 +178,11 @@ Sports trackers:
     caption: >-
       Every path to the conference championship games in Rivalry Week 2026.
     description: >-
-      Rivalry Week is one of my favorite weeks in college football, especially when conference
+      Rivalry Week is one of my favourite weeks in college football, especially when conference
       championship spots are still up for grabs (e.g., six teams in 2026 for the Big Ten) or arcane
       tiebreaker rules lead to unexpected outcomes (hello, [7-5 Duke in the 2025 ACC Championship
       Game!](https://www.nytimes.com/athletic/7447171/2026/07/15/acc-championship-game-tiebreaker-policy/)).
-      In preparation for Rivalry Week 2026, I built this interactive visualization, inspired by [the
+      In preparation for Rivalry Week 2026, I built this interactive visualisation, inspired by [the
       Upshot](https://www.nytimes.com/interactive/2023/01/07/upshot/nfl-playoff-picture-week-18.html),
       to untangle the scenarios. Explore why Ohio State needed Wisconsin to beat Minnesota, or how
       Texas could miss the championship game even with a win!
@@ -214,7 +214,7 @@ Games:
       the developer of a game to make a few small changes she thought would improve gameplay. I'm
       not sure, but it was fairly easy to make the exact game she wanted from scratch. I hope you
       enjoy that game ("[The Sorting Room](https://kopibreak.vtjeng.com/sorting-room/)") and, in
-      time, a few others at this cozy portal for bite-sized games.
+      time, a few others at this cosy portal for bite-sized games.
 
   - name: Inkpips
     url: https://inkpips.vtjeng.com/
@@ -277,7 +277,7 @@ Hay Day:
     caption: >-
       What can I make with the supplies I have?
     description: >-
-      Hay Day is at once a cute farm simulator and a complex game of multi-metric optimization.
+      Hay Day is at once a cute farm simulator and a complex game of multi-metric optimisation.
       Since building a linear programming solver to determine optimal gameplay ended up being too
       difficult (we couldn't figure out how to trade off the many metrics under consideration!), I
       made the next best thing for my mum: a tool enabling you to search for what you can produce
