@@ -73,10 +73,10 @@ hashes in `_data/social_cards.json`. If the bytes change, it compares the candid
 published thumbnail at 240 × 126, both across the image and in small tiles. This filters out minor
 rendering differences while catching local changes such as a new logo.
 
-The five sports trackers serve their own cards. Set `card_url` in `_data/projects.yml` to the
-image's HTTPS URL on the project host. Leave these cards out of `_data/social_cards.json`. Browsers
-fetch them directly, so a new image at the same URL appears once caches refresh. If the project
-moves its image, update `card_url` here too.
+Keep a local copy by default. Link directly only when the card itself redraws with routine data
+updates. Tennis Rankings Tracker redraws its chart weekly, so its `card_url` points to the image on
+the project's HTTPS host. The other trackers keep the same artwork when their data changes. Leave
+direct links out of `_data/social_cards.json` and update `card_url` if the image moves.
 
 Skipped changes leave both the thumbnail and its hash alone. Each run compares against the last
 accepted card so small changes can accumulate. To force an update, set the card's hash to an empty

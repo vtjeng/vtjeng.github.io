@@ -1,7 +1,7 @@
 # Sections and entries appear in this order on /projects/. The three featured entries
 # also appear on the homepage, which uses their captions.
 # Use a 720 × 378 WebP in assets/images/projects/cards/ for a ready-to-display card.
-# Use card_url for a wide card served directly by the project.
+# Reserve card_url for cards that redraw automatically when the project updates its data.
 # For a 1200 × 800 original, use image and run uv run scripts/generate_images.py.
 
 Research software:
@@ -130,7 +130,7 @@ Data explorations:
 Sports trackers:
   - name: AP Poll Tracker
     url: https://ap-poll.vtjeng.com/
-    card_url: https://ap-poll.vtjeng.com/og.png
+    card: ap-poll.webp
     image_alt: >-
       Six college football teams move through the 2025 AP poll.
     caption: >-
@@ -161,7 +161,7 @@ Sports trackers:
 
   - name: Chess Ratings Tracker
     url: https://chess.vtjeng.com/
-    card_url: https://chess.vtjeng.com/og.png
+    card: chess.webp
     image_alt: >-
       Kasparov and Topalov’s 1999 game alongside their ratings and moves.
     caption: >-
@@ -175,7 +175,7 @@ Sports trackers:
 
   - name: Championship Saturday
     url: https://title-paths.vtjeng.com/
-    card_url: https://title-paths.vtjeng.com/social-card.png
+    card: title-paths.webp
     image_alt: >-
       A tree of outcomes leading to first, second, a tiebreaker or elimination.
     caption: >-
@@ -192,7 +192,7 @@ Sports trackers:
 
   - name: F1 Standings
     url: https://f1-standings.vtjeng.com/
-    card_url: https://f1-standings.vtjeng.com/assets/social-card.png
+    card: f1-standings.webp
     image_alt: >-
       A proposed race finish next to the resulting championship table.
     caption: >-
