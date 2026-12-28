@@ -132,7 +132,6 @@ Sports trackers:
       Six college football teams move through the 2025 AP poll.
     caption: >-
       Every AP Top 25 ranking for college football since 1989.
-    subsection: Rankings over time
     description: >-
       I have complicated feelings about college football, from [athlete
       health](https://www.espn.com/college-football/story/_/id/24342005/maryland-terrapins-football-culture-toxic-coach-dj-durkin)
@@ -149,7 +148,6 @@ Sports trackers:
       Ranking points for six players on the WTA tour.
     caption: >-
       Follow player rankings on the ATP and WTA over the years.
-    subsection: Rankings over time
     description: >-
       This chart plots the top 150 of every weekly ATP list since 1973 and every WTA list since
       1984. Did I build it to see how dominant men's tennis's Big Three were in their prime? To
@@ -165,7 +163,6 @@ Sports trackers:
       Kasparov and Topalov’s 1999 game alongside their ratings and moves.
     caption: >-
       What does it take to break into the top 100 in chess?
-    subsection: Rankings over time
     description: >-
       A shameless copy of the [Tennis Rankings Tracker](https://tennis.vtjeng.com/), this time
       charting the top 100 on every FIDE rating list since 1971. Even though I built it purely for
@@ -180,7 +177,6 @@ Sports trackers:
       A tree of outcomes leading to first, second, a tiebreaker or elimination.
     caption: >-
       Every path to the conference championship games in Rivalry Week 2026.
-    subsection: Championship scenarios
     description: >-
       Rivalry Week is one of my favorite weeks in college football, especially when conference
       championship spots are still up for grabs (e.g., six teams in 2026 for the Big Ten) or arcane
@@ -198,7 +194,6 @@ Sports trackers:
       A proposed race finish next to the resulting championship table.
     caption: >-
       "I feel the need -- the need for a dashboard to track my favourite driver."
-    subsection: Championship scenarios
     description: >-
       I was exploring how the last F1 race of the 2026 season (in Abu Dhabi) would affect the
       overall standings. This was a particularly fun one because 3rd through 6th were all up for

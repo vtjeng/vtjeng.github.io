@@ -38,13 +38,10 @@ introductions:
   {{ title | escape }}
 </h2>
 {%- if page.introductions[title] %} {{ page.introductions[title] | markdownify }} {%- endif %} {%-
-assign groups = section[1] | group_by: "subsection" %} {%- for group in groups %} {%- if
-group.items.first.subsection %}
-<h3>{{ group.name | escape }}</h3>
-{%- endif %} {%- assign odd = group.items.size | modulo: 2 %}
+assign odd = section[1].size | modulo: 2 %}
 <ul class="project-grid">
-  {%- for project in group.items %}
-  <!-- An odd group opens with a full-width entry. The remaining cards form pairs. -->
+  {%- for project in section[1] %}
+  <!-- A section with an odd number of projects opens with a full-width entry. The remaining cards form pairs. -->
   <li
     class="project-card{% if forloop.first and odd == 1 %} project-grid project-feature{% endif %}"
   >
@@ -52,15 +49,12 @@ group.items.first.subsection %}
       {% include project-thumbnail.html project=project sizes="(min-width: 600px) 370px, 92vw" %}
     </a>
     <div>
-      {%- unless project.subsection %}
       <h3>
         {%- if project.links %}{{ project.name | escape }}{%- else %}
         <a href="{{ project.url }}">{{ project.name | escape }}</a>
         {%- endif %}
       </h3>
-      {%- else %}
-      <h4><a href="{{ project.url }}">{{ project.name | escape }}</a></h4>
-      {%- endunless %} {{ project.description | markdownify }} {%- if project.links %}
+      {{ project.description | markdownify }} {%- if project.links %}
       <p class="byline-links">
         {%- for link in project.links %}
         <a href="{{ link.url }}">[{{ link.label }}]</a>
@@ -71,4 +65,4 @@ group.items.first.subsection %}
   </li>
   {%- endfor %}
 </ul>
-{%- endfor %} {%- endfor %}
+{%- endfor %}
