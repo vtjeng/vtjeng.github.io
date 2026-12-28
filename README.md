@@ -69,8 +69,19 @@ and reverting it restores the old ones. Do not delete old files from `generated/
 
 The **Refresh project social cards** workflow checks the public project pages daily at 05:23 UTC. It
 follows `og:image` (falling back to `twitter:image`) and compares the source bytes with the SHA-256
-hashes in `_data/social_cards.json`. An image can change at the same URL. Each new hash also changes
-the thumbnail URL on the homepage and Projects page so browsers fetch the new artwork immediately.
+hashes in `_data/social_cards.json`. If the bytes change, it compares the candidate with the
+published thumbnail at 240 × 126, both across the image and in small tiles. This filters out minor
+rendering differences while catching local changes such as a new logo.
+
+Tennis redraws its chart weekly. The workflow allows the lines, ticks, names and dates to change
+while checking the heading, caption, margins, chart baseline, amount of coloured ink in the plot and
+the six legend colours. This can miss design changes inside the moving parts, such as a new typeface
+for player names. Check the regions in `scripts/refresh_social_cards.py` after a redesign.
+
+Skipped changes leave both the thumbnail and its hash alone. Each run compares against the last
+accepted card so small changes can accumulate. To force an update, set the card's hash to an empty
+string and run the script locally. Each accepted hash changes the thumbnail URL on the homepage and
+Projects page so browsers fetch the new artwork immediately.
 
 The workflow opens or updates one pull request. Review the preview and check `image_alt` before
 merging. A failed download leaves the existing thumbnail alone and flags the run for inspection. The
