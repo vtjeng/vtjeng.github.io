@@ -65,8 +65,23 @@ h6,
   font-size: 85%;
 }
 
-// Space, rather than a rule, separates the project sections.
-.post-content .project-section-break {
+.project-section-title {
+  scroll-margin-top: $spacing-unit;
+
+  a {
+    color: inherit;
+    text-decoration: underline 1px rgba($accent-color, 0.4);
+    text-underline-offset: 0.2em;
+
+    &:hover,
+    &:focus-visible {
+      color: $link-hover-color;
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.project-grid + .project-section-title {
   margin-top: $spacing-unit * 1.5;
 
   @media screen and (min-width: $on-medium) {

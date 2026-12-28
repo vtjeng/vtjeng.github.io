@@ -30,12 +30,10 @@ introductions:
     take her ideas and work together to convert them into something delightful for the both of us.
 ---
 
-{%- for section in site.data.projects %} {%- assign title = section[0] %}
-<h2
-  id="{{ title | slugify }}"
-  class="{% unless forloop.first %}project-section-break{% endunless %}"
->
-  {{ title | escape }}
+{%- for section in site.data.projects %} {%- assign title = section[0] %} {%- assign section_id =
+title | slugify %}
+<h2 id="{{ section_id }}" class="project-section-title">
+  <a href="#{{ section_id }}">{{ title | escape }}</a>
 </h2>
 {%- if page.introductions[title] %}
 <div class="project-intro">{{ page.introductions[title] | markdownify }}</div>
