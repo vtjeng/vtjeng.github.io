@@ -108,8 +108,7 @@ Data explorations:
       relative to a generic candidate from the same party. By comparing two races held in the same
       place for the 2026 midterms, I wanted to (1) understand whether we could isolate the impact of
       demographic attributes on vote share and (2) identify candidates who were outliers (e.g., Phil
-      Scott in Vermont) after correcting for demographic attributes. This project presents the
-      results of that analysis.
+      Scott in Vermont) after correcting for demographic attributes.
 
   - name: Western States 100
     url: https://western-states.vtjeng.com/

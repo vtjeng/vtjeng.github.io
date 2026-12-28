@@ -109,13 +109,7 @@ p + .project-grid {
   grid-column: 1 / -1;
 }
 
-// Featured project titles line up with the top of their thumbnails.
-.post-content .project-feature h3,
-.post-content .project-feature h4 {
-  margin-top: 0;
-}
-
-.project-card {
+.post-content .project-card {
   h3,
   h4 {
     margin-top: $spacing-unit * 0.5;
@@ -135,6 +129,12 @@ p + .project-grid {
   p:last-child {
     margin-bottom: 0;
   }
+}
+
+// Featured project titles line up with the top of their thumbnails.
+.post-content .project-feature h3,
+.post-content .project-feature h4 {
+  margin-top: 0;
 }
 
 // The homepage photo sits beside the intro. The text needs about 300px for a readable line, so
