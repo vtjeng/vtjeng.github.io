@@ -1,6 +1,7 @@
 # Sections and entries appear in this order on /projects/. The three featured entries
 # also appear on the homepage, which uses their captions.
 # Use a 720 × 378 WebP in assets/images/projects/cards/ for a ready-to-display card.
+# Reserve card_url for cards that redraw automatically when the project updates its data.
 # For a 1200 × 800 original, use image and run uv run scripts/generate_images.py.
 
 Research software:
@@ -145,7 +146,7 @@ Sports trackers:
 
   - name: Tennis Rankings Tracker
     url: https://tennis.vtjeng.com/
-    card: tennis.webp
+    card_url: https://tennis.vtjeng.com/og.png
     image_alt: >-
       Ranking points for six players on the WTA tour.
     caption: >-

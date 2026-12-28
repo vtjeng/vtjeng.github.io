@@ -1,6 +1,8 @@
-{% if include.project.card %}
+{% if include.project.card_url or include.project.card %} {% assign local_card =
+include.project.card | prepend: "/assets/images/projects/cards/" %} {% assign version =
+site.data.social_cards[include.project.card] %}
 <img
-  src="/assets/images/projects/cards/{{ include.project.card }}"
+  src="{{ include.project.card_url | default: local_card | escape }}{% if version %}?v={{ version | slice: 0, 12 }}{% endif %}"
   alt="{{ include.project.image_alt | escape }}"
   width="720"
   height="378"

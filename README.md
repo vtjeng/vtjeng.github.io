@@ -65,6 +65,34 @@ Each generated file has a hash of its contents in its name and is never overwrit
 the names in `_data/generated_images.json`. New images therefore go live when that file is merged,
 and reverting it restores the old ones. Do not delete old files from `generated/`.
 
+### Refreshing social cards
+
+The **Refresh project social cards** workflow checks the public project pages daily at 05:23 UTC. It
+follows `og:image` (falling back to `twitter:image`) and compares the source bytes with the SHA-256
+hashes in `_data/social_cards.json`. If the bytes change, it compares the candidate with the
+published thumbnail at 240 × 126, both across the image and in small tiles. This filters out minor
+rendering differences while catching local changes such as a new logo.
+
+Keep a local copy by default. Link directly only when the card itself redraws with routine data
+updates. Tennis Rankings Tracker redraws its chart weekly, so its `card_url` points to the image on
+the project's HTTPS host. The other trackers keep the same artwork when their data changes. Leave
+direct links out of `_data/social_cards.json` and update `card_url` if the image moves.
+
+Skipped changes leave both the thumbnail and its hash alone. Each run compares against the last
+accepted card so small changes can accumulate. To force an update, set the card's hash to an empty
+string and run the script locally. Each accepted hash changes the thumbnail URL on the homepage and
+Projects page so browsers fetch the new artwork immediately.
+
+The workflow opens or updates one pull request. Review the preview and check `image_alt` before
+merging. A failed download leaves the existing thumbnail alone and flags the run for inspection. The
+repository's **Settings → Actions → General** must allow GitHub Actions to create pull requests.
+
+Only listed cards are tracked. To add one, set the project's `card` in `_data/projects.yml`, add its
+filename with an empty string in `_data/social_cards.json` and run
+`uv run scripts/refresh_social_cards.py`. The project and its image must use HTTPS on the same
+`vtjeng.com` subdomain. Remove a filename from the JSON to keep that thumbnail under manual control.
+The Projects page's own sharing collage is maintained separately.
+
 ### Hosting and project-site proxies
 
 Cloudflare Pages builds this repository and serves it at `vtjeng.com`. GitHub Pages also builds the
