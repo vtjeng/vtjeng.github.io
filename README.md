@@ -65,6 +65,23 @@ Each generated file has a hash of its contents in its name and is never overwrit
 the names in `_data/generated_images.json`. New images therefore go live when that file is merged,
 and reverting it restores the old ones. Do not delete old files from `generated/`.
 
+### Refreshing social cards
+
+The **Refresh project social cards** workflow checks the public project pages daily at 05:23 UTC. It
+follows `og:image` (falling back to `twitter:image`) and compares the source bytes with the SHA-256
+hashes in `_data/social_cards.json`. An image can change at the same URL. Each new hash also changes
+the thumbnail URL on the homepage and Projects page so browsers fetch the new artwork immediately.
+
+The workflow opens or updates one pull request. Review the preview and check `image_alt` before
+merging. A failed download leaves the existing thumbnail alone and flags the run for inspection. The
+repository's **Settings → Actions → General** must allow GitHub Actions to create pull requests.
+
+Only listed cards are tracked. To add one, set the project's `card` in `_data/projects.yml`, add its
+filename with an empty string in `_data/social_cards.json` and run
+`uv run scripts/refresh_social_cards.py`. The project and its image must use HTTPS on the same
+`vtjeng.com` subdomain. Remove a filename from the JSON to keep that thumbnail under manual control.
+The Projects page's own sharing collage is maintained separately.
+
 ### Hosting and project-site proxies
 
 Cloudflare Pages builds this repository and serves it at `vtjeng.com`. GitHub Pages also builds the
