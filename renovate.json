@@ -15,6 +15,17 @@
       "matchManagers": ["ruby-version"],
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Batch mature Prettier patches on the first day of each month.",
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["prettier"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "Formatting tool patches",
+      "groupSingleUpdates": true,
+      "schedule": ["* * 1 * *"],
+      "updateNotScheduled": false,
+      "automerge": false
     }
   ],
   "customManagers": [
