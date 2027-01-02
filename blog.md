@@ -4,7 +4,7 @@ title: Blog
 permalink: /blog/
 description: Occasional posts, from travel recommendations to technical notes.
 # Link previews show the latest post's image. Update this when publishing a new post.
-image: /assets/images/posts/nethack-is-this-ok.png
+image: /assets/images/posts/nethack-wishes-card.png
 ---
 
 <div class="home">

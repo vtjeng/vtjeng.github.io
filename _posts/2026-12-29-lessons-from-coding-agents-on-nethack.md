@@ -6,17 +6,17 @@ categories: general
 description:
   Five lessons from working with coding agents on NetHack across both phases of the Teleport Coding
   Challenge.
-# Character creation, drawn by my NetHack port with a made-up gender.
-image: /assets/images/posts/nethack-is-this-ok.png
+# A shorter version of the cover below, with larger text for link previews.
+image: /assets/images/posts/nethack-wishes-card.png
 # /blog/ shows everything above this marker: the image and the introduction.
 excerpt_separator: <!--more-->
 ---
 
 <img
-  src="/assets/images/posts/nethack-is-this-ok.png"
-  alt="NetHack's character creation screen asks 'Is this ok?' of vtjeng the chaotic semi-autonomous human Wizard. The first choice is 'Yes; start game'."
+  src="/assets/images/posts/nethack-wishes.png"
+  alt="NetHack asks five times, 'For what do you wish?' The wishes are a NetHack port with no bugs, an uncursed coding agent, a probe of the private holdout, a blessed +2 to my private score and an uncursed merge. Each time it replies, 'Nothing fitting that description exists in the game.' Then it says, 'That's enough tries!' and gives the player a leash."
   width="1200"
-  height="630"
+  height="760"
 />
 
 During the second half of 2026, I participated in the
