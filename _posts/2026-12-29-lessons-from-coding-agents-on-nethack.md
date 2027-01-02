@@ -6,15 +6,15 @@ categories: general
 description:
   Five lessons from working with coding agents on NetHack across both phases of the Teleport Coding
   Challenge.
-# A frame drawn by my NetHack port, at character creation.
-image: /assets/images/posts/nethack-who-are-you.png
+# Character creation, drawn by my NetHack port with a made-up class.
+image: /assets/images/posts/nethack-is-this-ok.png
 # /blog/ shows everything above this marker: the image and the introduction.
 excerpt_separator: <!--more-->
 ---
 
 <img
-  src="/assets/images/posts/nethack-who-are-you.png"
-  alt="NetHack's character creation screen. Asked 'Who are you?', the player has typed Vincent_and_7_agents. NetHack asks, 'Shall I pick character's race, role, gender and alignment for you?'"
+  src="/assets/images/posts/nethack-is-this-ok.png"
+  alt="NetHack's character creation screen asks 'Is this ok?' of vtjeng the chaotic semi-autonomous human Agent Wrangler. The first choice is 'Yes; start game'."
   width="1200"
   height="630"
 />
