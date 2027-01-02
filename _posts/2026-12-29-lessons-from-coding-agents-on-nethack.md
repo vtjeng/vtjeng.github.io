@@ -6,7 +6,7 @@ categories: general
 description:
   Five lessons from working with coding agents on NetHack across both phases of the Teleport Coding
   Challenge.
-# Character creation, drawn by my NetHack port with a made-up class.
+# Character creation, drawn by my NetHack port with a made-up gender.
 image: /assets/images/posts/nethack-is-this-ok.png
 # /blog/ shows everything above this marker: the image and the introduction.
 excerpt_separator: <!--more-->
@@ -14,7 +14,7 @@ excerpt_separator: <!--more-->
 
 <img
   src="/assets/images/posts/nethack-is-this-ok.png"
-  alt="NetHack's character creation screen asks 'Is this ok?' of vtjeng the chaotic semi-autonomous human Agent Wrangler. The first choice is 'Yes; start game'."
+  alt="NetHack's character creation screen asks 'Is this ok?' of vtjeng the chaotic semi-autonomous human Wizard. The first choice is 'Yes; start game'."
   width="1200"
   height="630"
 />
