@@ -22,6 +22,9 @@ image: /assets/images/posts/nethack-wishes-card.png
         {%- if post.excerpt -%}
           {{ post.excerpt }}
         {%- endif -%}
+        {%- if post.blurb -%}
+          {{ post.blurb | markdownify }}
+        {%- endif -%}
       </li>
       {%- endfor -%}
     </ul>
