@@ -279,6 +279,16 @@ blockquote {
   height: auto;
 }
 
+// An image of text needs less room than a photo. It still fills a phone's width, to stay legible.
+.post-cover {
+  display: block;
+  margin: 0 auto;
+
+  @media screen and (min-width: $on-medium) {
+    width: 80%;
+  }
+}
+
 .main-links {
   text-align: center;
 }
