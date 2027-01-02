@@ -111,9 +111,26 @@ h6,
   gap: $spacing-unit;
 }
 
+blockquote,
 .project-intro {
   border-left: 2px solid rgba($accent-color, 0.32);
   padding-left: clamp(12px, 3vw, 18px);
+}
+
+// Minima sets quotes in large gray italics, which tire the eye over several paragraphs. Quotes here
+// match the body text, and only the bar sets them apart.
+blockquote {
+  color: inherit;
+  font-size: inherit;
+  font-style: normal;
+
+  i,
+  em {
+    font-style: italic;
+  }
+}
+
+.project-intro {
   margin-bottom: $spacing-unit;
 }
 
@@ -260,6 +277,16 @@ h6,
 .post-content img,
 .post-list img {
   height: auto;
+}
+
+// An image of text needs less room than a photo. It still fills a phone's width, to stay legible.
+.post-cover {
+  display: block;
+  margin: 0 auto;
+
+  @media screen and (min-width: $on-medium) {
+    width: 80%;
+  }
 }
 
 .main-links {
