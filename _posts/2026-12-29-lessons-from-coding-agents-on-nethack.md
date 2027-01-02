@@ -6,14 +6,26 @@ categories: general
 description:
   Five lessons from working with coding agents on NetHack across both phases of the Teleport Coding
   Challenge.
-image: https://teleport-contest.vtjeng.com/history/oct-17.png
+# A frame drawn by my NetHack port, at character creation.
+image: /assets/images/posts/nethack-who-are-you.png
+# /blog/ shows everything above this marker: the image and the introduction.
+excerpt_separator: <!--more-->
 ---
+
+<img
+  src="/assets/images/posts/nethack-who-are-you.png"
+  alt="NetHack's character creation screen. Asked 'Who are you?', the player has typed Vincent_and_7_agents. NetHack asks, 'Shall I pick character's race, role, gender and alignment for you?'"
+  width="1200"
+  height="630"
+/>
 
 During the second half of 2026, I participated in the
 [Teleport Coding Challenge](https://mazesofmenace.ai/), a contest to port NetHack (all 442,901 lines
 of C and Lua!) to JavaScript using coding agents. At the end, participants were invited to submit
 reflections on what they had learned. This is an excerpt from mine; read the full article, including
 how my dashboard evolved, at [teleport-contest.vtjeng.com](https://teleport-contest.vtjeng.com/).
+
+<!--more-->
 
 > My agents were stuck. It was October 19, a few weeks before the deadline for Phase I of the
 > [Teleport Coding Challenge](https://github.com/davidbau/teleport-contest), and we were no longer
