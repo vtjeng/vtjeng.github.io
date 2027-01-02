@@ -4,6 +4,10 @@ title: "Singapore: Travel Recommendations"
 date: 2025-04-04 12:00:00 -0800
 categories: general
 description: My personal picks for Singapore, outside of what great travel guides already recommend.
+# /blog/ shows this below the image.
+blurb: >-
+  Singapore is one of my favourite cities in the world. Here are some of my personal
+  recommendations, so you can travel like a local would.
 # /blog/ shows the first paragraph, so leave no blank line between `assign` and the image below.
 image: https://storage.googleapis.com/vtjeng-photos/opengraph_card/DSC_4488_singapore_mount_faber.jpg
 ---

@@ -22,6 +22,9 @@ image: https://storage.googleapis.com/vtjeng-photos/opengraph_card/DSC_4488_sing
         {%- if post.excerpt -%}
           {{ post.excerpt }}
         {%- endif -%}
+        {%- if post.blurb -%}
+          {{ post.blurb | markdownify }}
+        {%- endif -%}
       </li>
       {%- endfor -%}
     </ul>
