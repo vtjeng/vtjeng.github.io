@@ -118,11 +118,19 @@ blockquote,
 }
 
 // Minima sets quotes in large gray italics, which tire the eye over several paragraphs. Quotes here
-// match the body text, and only the bar sets them apart.
+// match the body text, and the bar and the indents set them apart. On wider screens, the indents
+// line quotes up with `.post-cover`.
 blockquote {
+  margin-right: 4%;
+  margin-left: 4%;
   color: inherit;
   font-size: inherit;
   font-style: normal;
+
+  @media screen and (min-width: $on-medium) {
+    margin-right: 10%;
+    margin-left: 10%;
+  }
 
   i,
   em {
