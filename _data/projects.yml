@@ -260,7 +260,9 @@ Miscellany:
       Challenge](https://mazesofmenace.ai/), a contest to port NetHack (all 442,901 lines of C and
       Lua!) to JavaScript using coding agents. This leaderboard charts every team's score over time,
       so I could compare my progress with other participants' (many of whom I have plenty to learn
-      from) across both phases of the contest. For a while, I watched it like a hawk.
+      from) across both phases of the contest. The dashboard was particularly helpful for monitoring
+      progress in the contest's last days, when [lockwo](https://lockwo.github.io/) was catching up
+      rapidly and briefly surpassed me.
 
 Hay Day:
   - name: Hay Day Tileplacer
