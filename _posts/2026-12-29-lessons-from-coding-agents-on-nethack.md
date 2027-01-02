@@ -14,7 +14,7 @@ excerpt_separator: <!--more-->
 
 <img
   src="/assets/images/posts/nethack-wishes.png"
-  alt="NetHack asks five times, 'For what do you wish?' The wishes are a NetHack port with no bugs, an uncursed coding agent, a probe of the private holdout, a blessed +2 to my private score and an uncursed merge. Each time it replies, 'Nothing fitting that description exists in the game.' Then it says, 'That's enough tries!' and gives the player a leash."
+  alt="NetHack asks five times, 'For what do you wish?' The wishes are a NetHack port with no bugs, an uncursed coding agent, a probe of the private holdout, a blessed +2 to my private score and a greased merge. Each time it replies, 'Nothing fitting that description exists in the game.' Then it says, 'That's enough tries!' and gives the player a ring of conflict."
   width="1200"
   height="760"
 />
